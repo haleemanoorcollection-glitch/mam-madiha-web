@@ -4,9 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Assabiquun — Mam Madiha Ghazal Team</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Sacramento&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
+<style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
@@ -32,9 +36,6 @@
     min-height: 100vh;
   }
 
-  /* =========================================
-     PROFESSIONAL LOADING SCREEN
-     ========================================= */
   #loader {
     position: fixed; inset: 0; 
     background: linear-gradient(135deg, #1a001a 0%, #2d0a2d 100%); 
@@ -44,23 +45,18 @@
   #loader.hidden { opacity: 0; visibility: hidden; }
   
   .loader-brand { 
-    font-family: 'Playfair Display', serif; 
-    font-style: italic;
+    font-family: 'Playfair Display', serif; font-style: italic;
     font-size: clamp(1.5rem, 5vw, 3rem); 
-    letter-spacing: 0.1em; 
-    color: #fff;
+    letter-spacing: 0.1em; color: #fff;
     text-align: center;
     background: linear-gradient(45deg, #ff69b4, #da70d6); 
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     padding: 0 20px;
   }
 
   .loader-bar { 
-    width: 200px; height: 2px; 
-    background: rgba(255,255,255,0.1); 
-    position: relative; overflow: hidden; 
-    border-radius: 10px;
+    width: 200px; height: 2px; background: rgba(255,255,255,0.1); 
+    position: relative; overflow: hidden; border-radius: 10px;
   }
   .loader-bar::after { 
     content: ''; position: absolute; inset: 0; 
@@ -69,191 +65,110 @@
   }
   @keyframes loadSlide { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 
-  /* =========================================
-     BACKGROUND IMAGE STAGE
-     ========================================= */
   .image-stage {
-    position: fixed; top: 0; left: 0;
-    width: 100vw; height: 100vh;
-    z-index: 0; overflow: hidden;
-    background: #e0e0e0;
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: 0; overflow: hidden; background: #e0e0e0;
   }
 
   #frame-image {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    opacity: 0.9; 
-    pointer-events: none; 
-    -webkit-touch-callout: none;
-    user-select: none;
+    width: 100%; height: 100%; object-fit: cover; opacity: 0.9; 
+    pointer-events: none; -webkit-touch-callout: none; user-select: none;
   }
 
-  /* Gradient Overlay */
   .video-overlay {
     position: absolute; inset: 0;
     background: linear-gradient(180deg, rgba(249,248,246,0.1) 0%, rgba(249,248,246,0.5) 50%, rgba(249,248,246,0.95) 100%);
     pointer-events: none;
   }
 
-  /* =========================================
-     NAVBAR (Transparent Sticky)
-     ========================================= */
   nav {
-    position: fixed; top: 0; left: 0; right: 0;
-    padding: 1.2rem 4vw; display: flex; justify-content: space-between; align-items: center;
-    z-index: 100;
-    background: rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255,255,255,0.3);
-    transition: background 0.3s ease;
+    position: fixed; top: 0; left: 0; right: 0; padding: 1.2rem 4vw; 
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 100; background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.3); transition: background 0.3s ease;
   }
   .logo { 
-    font-family: 'Cinzel', serif; 
-    font-size: 1.6rem; 
-    font-weight: 600; 
-    letter-spacing: 0.15em; 
-    color: var(--text); 
-    text-decoration: none; 
-    text-transform: uppercase;
+    font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 600; 
+    letter-spacing: 0.15em; color: var(--text); text-decoration: none; text-transform: uppercase;
   }
 
-  /* =========================================
-     HERO TEXT (Center Top)
-     ========================================= */
+  .nav-btn {
+    background: var(--purple); color: #fff; border: 2px solid var(--purple);
+    padding: 0.5rem 1.2rem; border-radius: 6px; font-size: 0.9rem;
+    font-weight: 500; cursor: pointer; transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(106,13,173,0.2);
+  }
+  .nav-btn:hover { background: transparent; color: var(--purple); }
+
   .hero-text {
-    position: fixed; inset: 0;
-    display: flex; flex-direction: column; justify-content: flex-start; 
-    padding-top: 18vh; 
-    align-items: center;
-    z-index: 10; pointer-events: none;
-    transition: opacity 0.8s ease, transform 0.8s ease;
+    position: fixed; inset: 0; display: flex; flex-direction: column; 
+    justify-content: flex-start; padding-top: 18vh; align-items: center;
+    z-index: 10; pointer-events: none; transition: opacity 0.8s ease, transform 0.8s ease;
   }
   
   .hero-text h1 {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: clamp(2.5rem, 7vw, 5.5rem); 
-    color: var(--purple); 
-    letter-spacing: 0.02em;
-    line-height: 1.1;
-    text-align: center;
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: clamp(2.5rem, 7vw, 5.5rem); color: var(--purple); 
+    letter-spacing: 0.02em; line-height: 1.1; text-align: center;
     text-shadow: 0 10px 30px rgba(249,248,246,0.9), 0 2px 10px rgba(249,248,246,0.9);
-    padding: 0 5vw;
-    margin-bottom: 10px;
+    padding: 0 5vw; margin-bottom: 10px;
   }
 
   .hero-subtitle {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
-    color: var(--muted);
-    font-style: italic;
-    letter-spacing: 0.05em;
+    font-family: 'Playfair Display', serif; font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    color: var(--muted); font-style: italic; letter-spacing: 0.05em;
     text-shadow: 0 10px 30px rgba(249,248,246,0.9), 0 2px 10px rgba(249,248,246,0.9);
   }
 
   .hero-text.hidden { opacity: 0; transform: translateY(-50px); }
 
-  /* =========================================
-     LEFT SIDE DETAILS
-     ========================================= */
   .side-details {
-    position: fixed;
-    left: 6vw;
-    top: 55%; 
-    transform: translateY(-50%);
-    z-index: 15;
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-    pointer-events: none;
-    transition: opacity 0.8s ease, transform 0.8s ease;
-    background: transparent;
+    position: fixed; left: 6vw; top: 55%; transform: translateY(-50%);
+    z-index: 15; display: flex; flex-direction: column; gap: 1.2rem;
+    pointer-events: none; transition: opacity 0.8s ease, transform 0.8s ease; background: transparent;
   }
-
   .side-details.hidden { opacity: 0; transform: translateY(-50%) translateX(-20px); }
 
-  .detail-row {
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-  }
-
+  .detail-row { display: flex; flex-direction: column; gap: 0.1rem; }
   .detail-label {
-    font-family: 'Cinzel', serif;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--gold); 
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    font-family: 'Cinzel', serif; font-size: 0.75rem; font-weight: 700;
+    color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em;
     text-shadow: 0 2px 5px rgba(255,255,255,0.8); 
   }
-
   .detail-value {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: var(--purple); 
-    text-shadow: 0 2px 5px rgba(255,255,255,0.8);
+    font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600;
+    color: var(--purple); text-shadow: 0 2px 5px rgba(255,255,255,0.8);
   }
 
-  /* Progress Bar */
   .progress { position: fixed; bottom: 0; left: 0; height: 4px; background: linear-gradient(90deg, var(--pink), var(--purple)); z-index: 200; width: 0%; }
 
-  /* =========================================
-     MAIN CONTENT SECTIONS
-     ========================================= */
   .content-wrapper {
-    position: relative;
-    z-index: 20;
-    background: transparent;
-    padding: 0 6vw;
-    max-width: 1200px;
-    margin: 0 auto;
-    width: 100%;
-    flex: 1; 
-    margin-top: 100vh; /* Pushes content down for hero section */
-    padding-bottom: 2rem;
+    position: relative; z-index: 20; background: transparent;
+    padding: 0 6vw; max-width: 1200px; margin: 0 auto;
+    width: 100%; flex: 1; margin-top: 100vh; padding-bottom: 2rem;
   }
 
-  .intro-section {
-    padding-bottom: 2rem;
-    background: transparent;
-  }
+  .intro-section { padding-bottom: 2rem; background: transparent; }
 
   .intro-heading {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    color: #111;
-    text-align: center;
-    margin-bottom: 2rem;
-    font-weight: 700;
+    font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #111; text-align: center; margin-bottom: 2rem; font-weight: 700;
     text-shadow: 0 2px 10px rgba(255,255,255,0.9);
   }
 
   .intro-layout {
-    display: flex;
-    gap: 3rem;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.6);
-    backdrop-filter: blur(8px);
-    padding: 2rem;
-    border-radius: 15px;
-    border: 1px solid rgba(138, 43, 226, 0.2);
+    display: flex; gap: 3rem; align-items: center;
+    background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(8px);
+    padding: 2rem; border-radius: 15px; border: 1px solid rgba(138, 43, 226, 0.2);
     box-shadow: 0 8px 30px rgba(0,0,0,0.05);
   }
 
-  /* Shining Golden Purple Circle */
   .intro-image-wrap {
-    flex: 0 0 30%;
-    max-width: 220px;
-    display: flex;
-    justify-content: center;
-    padding: 4px;
-    border-radius: 50%;
+    flex: 0 0 30%; max-width: 220px; display: flex; justify-content: center;
+    padding: 4px; border-radius: 50%;
     background: linear-gradient(45deg, var(--purple), var(--gold), var(--purple), var(--gold));
-    background-size: 300% 300%;
-    animation: shineBorder 4s linear infinite;
+    background-size: 300% 300%; animation: shineBorder 4s linear infinite;
   }
 
   @keyframes shineBorder {
@@ -262,329 +177,144 @@
   }
 
   .intro-image-wrap img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 50%;
-    display: block;
-    background: #fff;
+    width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover;
+    border-radius: 50%; display: block; background: #fff;
   }
 
-  .intro-text {
-    flex: 1;
-    font-size: 1.1rem;
-    line-height: 1.8;
-    color: #222;
-    padding-top: 0.5rem;
-  }
+  .intro-text { flex: 1; font-size: 1.1rem; line-height: 1.8; color: #222; padding-top: 0.5rem; }
 
-  /* =========================================
-     SPECIAL GUIDE SECTION (Buttons)
-     ========================================= */
   .guide-section {
-    padding: 2rem 0 2rem;
-    text-align: center;
-    background: transparent;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.2rem;
+    padding: 2rem 0 2rem; text-align: center; background: transparent;
+    display: flex; flex-direction: column; align-items: center; gap: 1.2rem;
   }
 
   .guide-heading {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    color: #111;
-    margin-bottom: 1rem;
-    font-weight: 700;
+    font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #111; margin-bottom: 1rem; font-weight: 700;
     text-shadow: 0 2px 10px rgba(255,255,255,0.9);
   }
 
-  /* Base Button Styles */
   .btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Inter', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 500;
-    padding: 0.9rem 2.5rem;
-    border-radius: 8px; 
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-decoration: none;
-    width: 100%;
-    max-width: 350px;
-    position: relative;
-    z-index: 2;
-    background-color: var(--purple);
-    color: #fff !important;
-    border: 2px solid var(--purple);
-    box-shadow: 0 4px 15px rgba(106, 13, 173, 0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Inter', sans-serif; font-size: 1.1rem; font-weight: 500;
+    padding: 0.9rem 2.5rem; border-radius: 8px; cursor: pointer;
+    transition: all 0.3s ease; text-decoration: none; width: 100%;
+    max-width: 350px; position: relative; z-index: 2;
+    background-color: var(--purple); color: #fff !important;
+    border: 2px solid var(--purple); box-shadow: 0 4px 15px rgba(106, 13, 173, 0.3);
   }
 
-  .btn:hover {
-    background-color: transparent;
-    color: var(--purple) !important;
-  }
+  .btn:hover { background-color: transparent; color: var(--purple) !important; }
 
-  /* Separator Line */
   .btn-separator {
-    width: 100%;
-    max-width: 350px;
-    height: 2px;
+    width: 100%; max-width: 350px; height: 2px;
     background: linear-gradient(90deg, transparent, rgba(106, 13, 173, 0.3), transparent);
     margin: 0.5rem 0;
   }
 
-  /* Dropdown Container */
   .dropdown-wrapper {
-    position: relative;
-    width: 100%;
-    max-width: 350px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    position: relative; width: 100%; max-width: 350px;
+    display: flex; flex-direction: column; align-items: center;
   }
 
-  .dropdown-toggle-btn {
-    justify-content: space-between;
-    padding-left: 2rem;
-    padding-right: 1.5rem;
-  }
-
-  .dropdown-arrow {
-    transition: transform 0.3s ease;
-    font-size: 0.8rem;
-    margin-left: 10px;
-  }
+  .dropdown-toggle-btn { justify-content: space-between; padding-left: 2rem; padding-right: 1.5rem; }
+  .dropdown-arrow { transition: transform 0.3s ease; font-size: 0.8rem; margin-left: 10px; }
 
   .dropdown-menu {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%) translateY(10px);
-    background: #fff;
-    border: 1px solid rgba(106, 13, 173, 0.2);
-    border-radius: 8px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-    padding: 0.5rem;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-    z-index: 50;
+    position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(10px);
+    background: #fff; border: 1px solid rgba(106, 13, 173, 0.2); border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); padding: 0.5rem; width: 100%;
+    display: flex; flex-direction: column; gap: 0.5rem; opacity: 0; visibility: hidden;
+    transition: all 0.3s ease; z-index: 50;
   }
 
-  /* Drop Up logic for last dropdown */
-  .dropdown-menu.drop-up {
-    top: auto;
-    bottom: 100%;
-    transform: translateX(-50%) translateY(-10px);
-  }
+  .dropdown-menu.drop-up { top: auto; bottom: 100%; transform: translateX(-50%) translateY(-10px); }
 
-  .dropdown-menu.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(5px);
-  }
-  
-  .dropdown-menu.show.drop-up {
-    transform: translateX(-50%) translateY(-5px);
-  }
+  .dropdown-menu.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(5px); }
+  .dropdown-menu.show.drop-up { transform: translateX(-50%) translateY(-5px); }
 
   .dropdown-item {
-    background: #f7f3fb;
-    color: var(--purple);
-    border: 1px solid transparent;
-    padding: 0.7rem;
-    border-radius: 6px;
-    font-size: 0.95rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    text-align: center;
+    background: #f7f3fb; color: var(--purple); border: 1px solid transparent;
+    padding: 0.7rem; border-radius: 6px; font-size: 0.95rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s ease; text-align: center;
   }
 
-  .dropdown-item:hover {
-    background: var(--purple);
-    color: #fff;
-    border-color: var(--purple);
-  }
+  .dropdown-item:hover { background: var(--purple); color: #fff; border-color: var(--purple); }
 
-  /* =========================================
-     FOOTER
-     ========================================= */
   footer {
-    position: relative;
-    z-index: 20;
-    background-color: #f7f5fa;
-    padding: 1.5rem 4vw;
-    text-align: center;
-    border-top: 1px solid rgba(106, 13, 173, 0.1);
-    width: 100%;
-    pointer-events: auto;
+    position: relative; z-index: 20; background-color: #f7f5fa;
+    padding: 1.5rem 4vw; text-align: center; border-top: 1px solid rgba(106, 13, 173, 0.1);
+    width: 100%; pointer-events: auto;
   }
 
   .footer-copyright {
-    font-family: 'Cinzel', serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #333;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 0.3rem;
+    font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 600;
+    color: #333; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3rem;
   }
 
-  .footer-text {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.8rem;
-    color: #555;
-    line-height: 1.4;
-  }
+  .footer-text { font-family: 'Inter', sans-serif; font-size: 0.8rem; color: #555; line-height: 1.4; }
+  .footer-text .highlight { font-family: 'Playfair Display', serif; font-style: italic; color: var(--purple); font-weight: 600; }
 
-  .footer-text .highlight {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    color: var(--purple);
-    font-weight: 600;
-  }
-
-  /* =========================================
-     INTERNAL PAGE SYSTEM
-     ========================================= */
   .internal-page {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background: #fcfaff;
-    overflow-y: auto;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.4s ease, visibility 0.4s ease;
-    padding: 4rem 5vw;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    pointer-events: none;
+    position: fixed; inset: 0; z-index: 1000; background: #fcfaff;
+    overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease;
+    padding: 4rem 5vw; display: flex; flex-direction: column; align-items: center; pointer-events: none;
   }
 
-  .internal-page.active {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
+  .internal-page.active { opacity: 1; visibility: visible; pointer-events: auto; }
 
-  .internal-page .page-content {
-    max-width: 900px;
-    width: 100%;
-    margin: 0 auto;
-  }
+  .internal-page .page-content { max-width: 900px; width: 100%; margin: 0 auto; }
 
   .internal-page h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    color: var(--purple);
-    text-align: center;
-    margin-bottom: 0.5rem;
-    font-weight: 700;
+    font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--purple); text-align: center; margin-bottom: 0.5rem; font-weight: 700;
   }
 
   .internal-page .sub-heading {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
-    color: var(--purple);
-    text-align: center;
-    margin-bottom: 1.5rem;
-    font-style: italic;
+    font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: var(--purple); text-align: center; margin-bottom: 1.5rem; font-style: italic;
   }
 
   .internal-page .intro-text {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    color: #444;
-    text-align: center;
-    max-width: 700px;
-    margin: 0 auto 3rem auto;
-    padding: 0 1rem;
+    font-size: 1.1rem; line-height: 1.8; color: #444; text-align: center;
+    max-width: 700px; margin: 0 auto 3rem auto; padding: 0 1rem;
   }
 
-  .page-nav-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    margin-bottom: 2rem;
-  }
+  .page-nav-row { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 2rem; }
 
   .back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: var(--purple);
-    color: #fff;
-    border: none;
-    padding: 0.5rem 1.2rem;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.3s ease;
+    display: inline-flex; align-items: center; gap: 0.5rem; background: var(--purple);
+    color: #fff; border: none; padding: 0.5rem 1.2rem; border-radius: 6px;
+    font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: background 0.3s ease;
     box-shadow: 0 4px 10px rgba(106,13,173,0.2);
   }
-
   .back-btn:hover { background: #520a8a; }
 
   .btn-back-home {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: #fff;
-    color: var(--purple);
-    border: 2px solid var(--purple);
-    padding: 0.5rem 1.2rem;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    display: inline-flex; align-items: center; gap: 0.5rem; background: #fff;
+    color: var(--purple); border: 2px solid var(--purple); padding: 0.5rem 1.2rem;
+    border-radius: 6px; font-size: 0.9rem; font-weight: 500; cursor: pointer;
+    transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
   }
-
   .btn-back-home:hover { background: var(--purple); color: #fff; }
 
-  /* Procedure Steps */
   .step-section {
-    padding: 2.5rem 2rem;
-    border-radius: 12px;
-    margin-bottom: 2rem;
-    background-color: #ffffff;
-    border: 2px solid transparent;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    padding: 2.5rem 2rem; border-radius: 12px; margin-bottom: 2rem;
+    background-color: #ffffff; border: 2px solid transparent;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02); transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
-
   .step-section:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(106, 13, 173, 0.08); }
-
   .border-purple { border-color: var(--purple); }
   .border-golden { border-color: var(--gold); }
 
   .step-header { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1rem; }
-
   .step-circle {
-    flex-shrink: 0; width: 3rem; height: 3rem; border-radius: 50%;
-    background: var(--purple); color: #fff; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; width: 3rem; height: 3rem; border-radius: 50%; background: var(--purple);
+    color: #fff; display: flex; align-items: center; justify-content: center;
     font-family: 'Cinzel', serif; font-size: 1.3rem; font-weight: 700; box-shadow: 0 4px 10px rgba(106, 13, 173, 0.3);
   }
-
   .step-heading { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #111; font-weight: 700; }
-
   .step-text { font-size: 1.05rem; line-height: 1.7; color: #333; margin-bottom: 1.5rem; padding-left: 4.5rem; }
-
   .step-action-buttons { display: flex; flex-wrap: wrap; gap: 1rem; padding-left: 4.5rem; }
 
   .btn-step {
@@ -592,20 +322,12 @@
     border-radius: 6px; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: all 0.3s ease;
     box-shadow: 0 2px 8px rgba(106, 13, 173, 0.2);
   }
-
   .btn-step:hover { background: transparent; color: var(--purple); box-shadow: 0 4px 12px rgba(106, 13, 173, 0.3); }
 
-  /* =========================================
-     NEW: SPECIFIC PAGE STYLES
-     ========================================= */
-  .content-container {
-    max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: left; width: 100%;
-  }
-
+  .content-container { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: left; width: 100%; }
   .content-container h1 { text-align: center; }
 
   .small-text { font-size: 1rem; color: #111; margin-bottom: 1.5rem; font-weight: 500; text-align: center; width: 100%; }
-
   .medium-heading { font-family: 'Playfair Display', serif; color: var(--purple); font-size: 1.4rem; margin-bottom: 1rem; font-weight: 700; width: 100%; text-align: left; }
   .medium-heading-center { font-family: 'Playfair Display', serif; color: var(--purple); font-size: 1.4rem; margin-bottom: 1rem; font-weight: 700; width: 100%; text-align: center; }
 
@@ -613,7 +335,6 @@
     width: 100%; height: 300px; overflow-y: auto; border: 2px solid var(--purple); border-radius: 12px;
     padding: 1.5rem; background: #fff; font-size: 1rem; line-height: 1.6; color: #333; margin-bottom: 1rem;
   }
-
   .text-box::-webkit-scrollbar { width: 8px; }
   .text-box::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
   .text-box::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 10px; }
@@ -624,7 +345,6 @@
     border-radius: 50px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
     margin-bottom: 3rem; display: inline-flex; align-items: center; gap: 0.5rem;
   }
-
   .btn-copy:hover { background: transparent; color: var(--purple); }
 
   .btn-generate {
@@ -632,7 +352,6 @@
     border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
     margin-bottom: 2rem; box-shadow: 0 4px 15px rgba(106, 13, 173, 0.3); width: 100%;
   }
-
   .btn-generate:hover { background: transparent; color: var(--purple); }
 
   .btn-urdu {
@@ -640,78 +359,78 @@
     border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
     margin-bottom: 3rem; box-shadow: 0 4px 15px rgba(106, 13, 173, 0.3);
   }
-
   .btn-urdu:hover { background: transparent; color: var(--purple); transform: translateY(-2px); }
 
   .image-section { width: 100%; display: flex; flex-direction: column; align-items: center; margin-top: 2rem; }
-
-  .image-section img {
-    width: 100%; max-width: 600px; height: auto; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.15);
-    border: 4px solid var(--purple); margin-bottom: 1.5rem;
-  }
+  .image-section img { width: 100%; max-width: 600px; height: auto; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.15); border: 4px solid var(--purple); margin-bottom: 1.5rem; }
 
   .btn-download {
     background: var(--purple); color: #fff; border: 2px solid var(--purple); padding: 0.8rem 2.5rem;
     border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
   }
-
   .btn-download:hover { background: transparent; color: var(--purple); }
 
   .input-box {
     width: 100%; padding: 0.8rem 1rem; border: 2px solid rgba(106, 13, 173, 0.3); border-radius: 8px;
-    font-size: 1rem; outline: none; margin-bottom: 1rem;
+    font-size: 1rem; outline: none; margin-bottom: 1rem; font-family: 'Inter', sans-serif;
   }
   .input-box:focus { border-color: var(--purple); }
 
   .step-list { width: 100%; margin-bottom: 2rem; }
   .step-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
-  .step-number-circle {
-    flex-shrink: 0; width: 2.5rem; height: 2.5rem; border-radius: 50%; display: flex;
-    align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem;
-  }
+  .step-number-circle { flex-shrink: 0; width: 2.5rem; height: 2.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; }
   .circle-purple { background: var(--purple); color: #fff; }
   .circle-grey { background: #e0e0e0; color: #111; }
   .circle-orange { background: #ff8c00; color: #111; }
-  
   .step-content { flex: 1; font-size: 1.05rem; line-height: 1.6; color: #333; padding-top: 0.3rem; }
-
-  /* Ensure all text inside step-content is black */
   .step-content, .step-content * { color: #333 !important; }
 
-  /* =========================================
-     POPUP MODALS
-     ========================================= */
+  .tool-card {
+    background: #fff; border: 2px solid rgba(106, 13, 173, 0.2); border-radius: 12px;
+    padding: 1.5rem; margin-bottom: 1.5rem; width: 100%; box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+  
+  .tool-label { font-family: 'Cinzel', serif; font-size: 0.8rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; display: block; }
+  .tool-input { width: 100%; padding: 0.8rem 1rem; border: 1.5px solid var(--purple); border-radius: 8px; font-size: 1rem; outline: none; font-family: 'Inter', sans-serif; color: #111; background: #fafbfc; margin-bottom: 1rem; }
+  .tool-input:focus { background: #fff; box-shadow: 0 0 0 3px rgba(106, 13, 173, 0.1); }
+  
+  .tool-row { display: flex; gap: 1rem; margin-bottom: 1rem; }
+  .tool-row .tool-input { margin-bottom: 0; }
+
+  .tool-btn-main { background: var(--purple); color: #fff; border: 2px solid var(--purple); padding: 0.9rem 2rem; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer; width: 100%; transition: all 0.3s ease; }
+  .tool-btn-main:hover { background: transparent; color: var(--purple); }
+  
+  .tool-btn-green { background: #128C7E; color: #fff; border-color: #128C7E; }
+  .tool-btn-green:hover { background: transparent; color: #128C7E; }
+  .tool-btn-gold { background: var(--gold); color: #fff; border-color: var(--gold); }
+  .tool-btn-gold:hover { background: transparent; color: var(--gold); }
+  
+  .tool-outline-btn { background: #fff; color: var(--purple); border: 2px solid var(--purple); padding: 0.9rem 2rem; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+  .tool-outline-btn:hover { background: var(--purple); color: #fff; }
+
   .modal-overlay {
     position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(5px);
     z-index: 2000; display: flex; align-items: center; justify-content: center;
     opacity: 0; visibility: hidden; transition: all 0.3s ease;
   }
-
   .modal-overlay.show { opacity: 1; visibility: visible; }
-
+  
   .modal-box {
     background: #fff; padding: 1.5rem; border-radius: 15px; max-width: 90vw; width: 600px;
     max-height: 90vh; display: flex; flex-direction: column; align-items: center;
     box-shadow: 0 10px 40px rgba(0,0,0,0.2); transform: scale(0.9); transition: transform 0.3s ease;
+    overflow-y: auto;
   }
-
   .modal-overlay.show .modal-box { transform: scale(1); }
-
+  
   .modal-box h3 { font-family: 'Playfair Display', serif; color: var(--purple); font-size: 1.3rem; margin-bottom: 1rem; font-weight: 700; text-align: center; }
-
-  .modal-actions { display: flex; gap: 1rem; width: 100%; justify-content: space-between; }
-
+  .modal-actions { display: flex; gap: 1rem; width: 100%; justify-content: space-between; margin-top: 1.5rem; }
   .btn-modal { padding: 0.6rem 1.5rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 1rem; transition: all 0.2s ease; border: 2px solid var(--purple); }
-
   .btn-back-modal { background: transparent; color: var(--purple); }
   .btn-back-modal:hover { background: #f0e6ff; }
-
   .btn-copy-modal { background: var(--purple); color: #fff; }
   .btn-copy-modal:hover { background: #520a8a; }
 
-  /* =========================================
-     RESPONSIVE
-     ========================================= */
   @media (max-width: 900px) {
     .hero-text { padding-top: 12vh; }
     .hero-text h1 { font-size: 2.2rem; }
@@ -738,6 +457,8 @@
     .page-nav-row { flex-direction: row; align-items: center; gap: 0.5rem; }
     .back-btn, .btn-back-home { padding: 0.4rem 1rem; font-size: 0.8rem; }
     .modal-box { width: 95vw; }
+    
+    .tool-row { flex-direction: column; gap: 0.5rem; }
   }
 </style>
 </head>
@@ -750,24 +471,21 @@
 
 <div class="progress" id="progress"></div>
 
-<!-- BACKGROUND IMAGE STAGE -->
 <div class="image-stage">
   <img id="frame-image" src="" alt="Animation Background" />
   <div class="video-overlay"></div>
 </div>
 
-<!-- NAVBAR -->
 <nav>
   <a href="#" class="logo">Assabiquun</a>
+  <button class="nav-btn" id="open-business-card-btn">Business Card</button>
 </nav>
 
-<!-- HERO TEXT -->
 <div class="hero-text" id="hero-text">
   <h1>Mam Madiha Ghazal Team</h1>
   <span class="hero-subtitle">(Supervisor)</span>
 </div>
 
-<!-- LEFT SIDE DETAILS -->
 <div class="side-details" id="side-details">
   <div class="detail-row">
     <span class="detail-label">Our Team Head:</span>
@@ -787,12 +505,7 @@
   </div>
 </div>
 
-<!-- =========================================
-     MAIN CONTENT SECTIONS
-     ========================================= -->
 <div class="content-wrapper">
-  
-  <!-- Introduction Section -->
   <section class="intro-section">
     <h2 class="intro-heading">Introduction of Mam Madiha</h2>
     <div class="intro-layout">
@@ -800,14 +513,13 @@
         <img src="https://raw.githubusercontent.com/haleemanoorcollection-glitch/images/main/IMG-20261130-WA0066.jpg" alt="Mam Madiha Ghazal" loading="lazy" />
       </div>
       <div class="intro-text">
-        <p>I’m Madiha Ghazal, a Supervisor from Rawalpindi, Pakistan. I am a passionate and hardworking individual who is committed to learning, growing, and moving forward in my journey. My goal is to reach the Manager level soon through dedication, consistency, and continuous improvement.</p>
+        <p>I'm Madiha Ghazal, a Supervisor from Rawalpindi, Pakistan. I am a passionate and hardworking individual who is committed to learning, growing, and moving forward in my journey. My goal is to reach the Manager level soon through dedication, consistency, and continuous improvement.</p>
         <br />
         <p>I am proud to be a part of the Assabiquun Team, working under the supervision and guidance of Mam Ayesha Gul.</p>
       </div>
     </div>
   </section>
 
-  <!-- Special Guide Section (New Buttons) -->
   <section class="guide-section">
     <h2 class="guide-heading">Special Guide for my Team</h2>
     
@@ -849,14 +561,9 @@
         <button class="dropdown-item btn-step" data-target="page-2k-billing">Billing Guide</button>
       </div>
     </div>
-
   </section>
-
 </div>
 
-<!-- =========================================
-     FOOTER
-     ========================================= -->
 <footer>
   <div class="footer-copyright">© Mam Madiha Ghazal Team (Supervisor)</div>
   <div class="footer-text">
@@ -865,7 +572,7 @@
 </footer>
 
 <!-- =========================================
-     INTERNAL PAGE: STEP BY STEP PROCEDURE
+     INTERNAL PAGES
      ========================================= -->
 <div class="internal-page" id="page-procedure">
   <div class="page-content">
@@ -972,11 +679,9 @@
       <div class="step-header"><div class="step-circle">16</div><h3 class="step-heading">Send 2K Billing Communities Link</h3></div>
       <div class="step-text">Payment receive hone ke baad member ko 2K Billing ki dono current communities ke links send karein aur joining screenshots lein. Iske sath member ko Invitation Notes aur Mam Ayesha Gul ki Voices bhi send karein.</div>
     </div>
-
   </div>
 </div>
 
-<!-- 1. Save Numbers Page -->
 <div class="internal-page" id="page-save-numbers">
   <div class="page-content content-container">
     <div class="page-nav-row" style="width: 100%;">
@@ -995,6 +700,8 @@
       <div class="step-item"><div class="step-number-circle circle-purple">6</div><div class="step-content">After this open your whatsapp and search the name of your member.</div></div>
     </div>
 
+    <button class="btn-generate" id="open-contact-saver-btn" style="margin-bottom: 2rem;">Save Numbers Now</button>
+
     <button class="btn-copy" id="copy-btn-save-numbers">Copy Complete Guide</button>
 
     <h3 class="medium-heading">Translate it</h3>
@@ -1008,7 +715,6 @@
   </div>
 </div>
 
-<!-- 2. Initial Call Page -->
 <div class="internal-page" id="page-initial-call">
   <div class="page-content content-container">
     <div class="page-nav-row" style="width: 100%;">
@@ -1025,20 +731,7 @@
     <button class="btn-copy" id="copy-btn-initial-msg">Copy Initial Message</button>
 
     <h3 class="medium-heading">Initial Call:</h3>
-    <div class="text-box" id="initial-call-text-box">
-      <p>Assalam o Alaikum Zainab kaisi hain aap? Khairiyat se hain? Aap ka form mujhe management ki janib se mosool hua hai. Acha Zainab abhi meri aap se WhatsApp par baat hui to sab se pehle main aap ko apne baare mein bata deti hoon phir aap bhi mujhe apne baare mein bataiye ga taake main aap ko working details bata sakoon.</p>
-      <p>Mera naam (your name) hai main (your city) se belong karti hoon main aik (profession)hoon aur saath mein ghar baithe online business run / manage kar rahi hoon. Ab Zainab aap apne baare mein batao aap kya karti ho? Kya age aur qualification hai aap ki taake us ke mutabiq main aap ko guide kar sakoon.</p>
-      <p>Theek ho gaya Zainab aap ne bataya aap ka naam Zainab hai aap ka talluq Quetta se hai aur aap aik teacher ho. Theek ho gaya. Zainab hamare saath bhi aisi teachers kaam kar rahi hain jo apni job ke saath business ko bhi manage kar rahi hain. Zainab aap mujhe yeh batao ke online side par aap kyun aana chahti ho? Kya reason hai online side par aane ki? Kyunke dear kisi bhi kaam mein kamyab hone ke liye zaroori hota hai ke aap ki reason strong ho. Jitni reason strong hoti hai utne zyada aap ki kamyabi ke chances zyada hote hain.</p>
-      <p>Acha Zainab jaisa ke aap ne bataya ke aap aik student ho Lahore se aap ka talluq hai 21 year aap ki age hai. Acha aap ki tarah aur bhi students hamare saath kaam kar rahe hain. Apni study ko manage karte hue part time apna kaam kar rahe hain, apni study aur family ko support kar rahe hain.</p>
-      <p>Acha Zainab jaisa ke aap ne bataya ke aap aik house wife ho Karachi se aap ka talluq hai aap ke do bache hain. Aap ki tarah hamare saath aur bhi housewives kaam kar rahi hain jo apne bachon aur ghar ko manage karne ke saath part time apna kaam kar rahi hain.</p>
-      <p>Kisi kaam ko karne ke liye jab jitni reason strong hoti hai to us mein utne hi dil se mehnat karte ho. Zahiri si baat hai jab aap mehnat karte ho to Allah Ta'ala aap ko kamyab bhi karte hain.</p>
-      <p>Acha Zainab jaisa aap ne bataya ke aap apne bachon ko support karna chahti ho, apni family ko support karna chahti ho to jab aap ki niyat saaf hai to Allah Ta'ala bhi aap ki madad karte hain aur aap ke liye raste banate hain. Acha mujhe zara yeh bataiye ga ke online side par aap ka koi experience hai yaani ke kahin aap ne trainings li hon ya form fill kiya ho, ya koi skill seekhi ho ya kahin par kaam kiya ho.</p>
-      <p>Acha jaisa aap ne bataya ke aap ka experience nahi hai aap ka first time hai to Zainab aap ke liye sab se zaroori cheez yeh hai ke aap har cheez ko seekho aur samjho taake phir us ko ache tareeqe se kar sako. Yahan aap ko har cheez ache tareeqe se sikhayi jaye gi.</p>
-      <p>Bilkul Zainab main yeh manti hoon ke scams hote hain lekin paanchon ungliyan barabar nahi hotin. Darasal hum ghalat tareeqe se us ko search kar rahe hote hain to sahi tareeqa yeh hota hai woh humein yeh dekhna hota hai ke koi cheez kitne arsay se kaam kar rahi hai, us ki history kya hai, us ka background kya hai, us ko kitna time ho chuka hai. Aur doosra tareeqa kisi bhi cheez ki real ya fake ko dekhna ho to dekhte hain ke woh cheez government se registered hai to yeh points important hote hain. Social media par kisi cheez... main khud se verify... wohi tareeqa... jis se sahi tareeqa...</p>
-      <p>Acha Zainab jaise aap aaye ho is tarah aur bhi bohat se log form fill karke aaye hain. Ab sab ko call par samjhana mere liye bhi possible nahi hai aur agar main bata doon to bhi aap ko samajh nahi aaye gi. Abhi main short sa aap ko bata deti hoon kaam ke baare mein aur agar aap ko hum chance dete hain to step by step har cheez proper tareeqe se aap ko sikhayi jaye gi.</p>
-      <p>Zainab basically kaam yeh hai ke hum aap ko sikhate hain ke aaj kal ke daur mein social media ka istemal karte hue paise kamate ho. Aap ne khawateen ko ilm dena hota hai awareness deni hoti hai yeh saari cheezein aap ko sikhayi jati hain. Is mein paise kaise kamayen ge, earnings kaise hon gi, is mein khawateen khud aap ke paas kaise aayen gi, aap ne kisi ko dhoondna nahi hota, aap ne baat kaise karni hai, aap ka confidence develop karna sab skills aap ko sikhayi jati hain. Abhi aap mujhe yeh batao Zainab ke agar hum aap ko chance dete hain to kya aap 3 din 30-40 minute nikal sakti ho seekhne ke liye? Kyunke Zainab abhi aap ki yeh free of cost do classes hoti hain, is mein limited seats hoti hain, crowd zyada hota hai aur har aik ko chance bhi nahi de sakte. Hum sirf aise logon ko chance dete hain jo achi skill seekh kar ghar baithe ba-haya aur ba-waqar tareeqe se parde mein reh kar kamana chahte hain.</p>
-      <p>Aap batayen ke aap kitni passionate ho seekhne ke liye apne future ke liye taake us ke mutabiq hum aap ko chance dein. 1. Sale / purchase 2. Guider / Mentor Ok theek hai Zainab aap 3 days learning ke liye ready ho. Aap mera number save kar lo _____ ke naam se aur us ka SS (screenshot) mujhe WhatsApp par send karo taake main aap ka number list mein likh loon aur aap ko training baje ka link send kar doon. Take care.</p>
-    </div>
+    <div class="text-box" id="initial-call-text-box"></div>
     <button class="btn-copy" id="copy-btn-initial-call">Copy Complete Call</button>
 
     <h3 class="medium-heading">Translate it</h3>
@@ -1052,7 +745,6 @@
   </div>
 </div>
 
-<!-- 3. Followup 1 Page -->
 <div class="internal-page" id="page-followup-1">
   <div class="page-content content-container">
     <div class="page-nav-row" style="width: 100%;">
@@ -1063,27 +755,7 @@
     <p class="small-text">Day 1 Followup _ Jab partner day 1 ka session deikh le to us se call ka time decide krke ye follow up krein or us ke doubts clear krein.</p>
     
     <h3 class="medium-heading">Complete Followup 1:</h3>
-    <div class="text-box" id="followup-1-text-box">
-      <p>Assalam o alaikum kya haal hai, kaisi hain aap, ghar mein sab khairiyat hai. Kya kar rahi hain aaj. Dear aap mujhe batayein gi jab aap ne is platform ko join kiya tha to aap ka kya goal tha. Balkay thik hai jab maine is platform ko join kiya to mera yeh goal tha ke maine apne husband ko support karna hai. Aur aaj Alhamdulillah main is qabil hoon to wo sirf is platform ki wajah se. InshaAllah aap bhi yeh sab is platform se zaroor achieve karo ge.</p>
-      <p>Acha aap ne kal day (1) ka session liya tha? To aap ko is session mein most amazing cheez kya lagi?</p>
-      <p>Aap ko network marketing ke baare mein bataya gaya tha. Network marketing kya hoti hai? Samajh aayi. Ok koi masle wali baat nahi main aap ko dobara explain kar deti hoon.</p>
-      <p>Network marketing do tarah ki hoti hai: ek halal aur ek haram. Ek network marketing sirf wo hoti hai jis mein sirf person ki joining hoti hai. Yaani bandon ko jorne wala kaam. Jo ke Islamic point of view se haram kaam hai. Aur government lihaz se illegal kaam hai.</p>
-      <p>Ek hoti hai digital network marketing jis mein product bhi hoti hai, service bhi hoti hai, aur hamari hard working bhi shamil hoti hai. Alhamdulillah hum digital network marketing kar rahe hain. Jis mein product bhi hai aur service bhi hai. Aur hamari hard working bhi shamil hai. Ab dekhein kisi bhi company mein kaam karne ke liye product ka hona bohat zaroori hai. Lekin yeh bhi product aap ka halal hai ya nahi. Yeh na ho ke jo aap ki products hain wo drugs hon ya sharab ho. Aap us ko promote karein to wo Islamic point of view se haram kaam hua na thik hai. Products bhi aap ne dekhni hain kaun si is ki products hain. Halal hone ka certificate in ko mila hua hai government ki taraf se ya nahi. Yeh sab kuch dekhna hota hai thik hai na. Alhamdulillah hum jis product ko promote kar rahe hain ya service de rahe hain. To is mein hamari jo government hai is ko certificate mila hua hai. Aur Alhamdulillah hum jo hain na legal way se kaam karte hain. Thik ho gaya.</p>
-      <p>Is ke baad aap ko Forever company ke baare mein bataya gaya tha. 13 May 1978 ko yeh company bani aur 47 years se yeh company kaam kar rahi hai. Roundabout keh lo to is ko half century hone wali hai. 170+ countries mein na FPR registered hai. Poori duniya mein 4000 thousand (4000) is ke offices hain. Dekho ab aap mujhe batao ke ek company pichle 47 saal se kaam kar rahi hai. To kya yeh scam kar sakti hai? Nahi kar sakti na. Itne lambe arse se chal rahi hai yeh company agar wo scam fraud karti to kab ki bhaag chuki hoti. Isi se hi sabit hota hai na ek company itne lambe arse se chal rahi hai to scam fraud wala to sawal hi nahi paida hota. Aur sab se badi baat 170+ countries se FPR registered bhi hai. Thik ho gaya.</p>
-      <p>Acha Forever ne apna introduce tab karwaya tha jab 2019 mein Corona aaya tha. Har cheez online ho gayi thi. Business, job yahan tak ke parhai bhi sab kuch khatam ho gaya tha. Parhai wagera sab kuch online ho gaya tha. Is se bechare log bimaar bhi ho rahe thay aur berozgaari ho rahi thi. To aap ko pata hai hum do aise projects pe kaam kar rahe hain health aur wealth. Yaani Forever ne apna introduce tab karwaya jab Pakistan mein log bimaar aur berozgaar ho rahe thay. To is ne aap ko health bhi provide ki aur wealth bhi thik hai. Yaani jo log bimaar ho rahe thay un ki bimari door ki aur jo berozgaar ho rahe thay un ki berozgaari door ki thi. Is ke baad aap ko bataya gaya tha active aur passive income ke baare mein. Active income wo hoti hai jis mein hum active ho kar kaam karte hain. Jaise job wale hote hain jitne hours wo kaam karte hain utne hours ki unhein income milti hai. Is ko kehte hain active income.</p>
-      <p>Passive income wo hoti hai. Jaise school ke principal kar lo unhon ne bas ek dafa system build kiya hota hai. Yaani unhon ne teachers ko hire kiya hota hai. Teachers school aa rahe hain parha rahe hain. Un ka school chal raha hai. To is tarah principal agar school nahi bhi jata to koi farq nahi parta kyunki us ki team kaam kar rahi hai. Is tarah wo passive income kama rahe hain. Is tarah aap KFC ke owner ko kar lo, McDonald's ko le lo to unhon ne ek dafa system build kar li hai to worker aa rahe hain kaam kar rahe hain. To yeh log passive income kama rahe hain.</p>
-      <p>Is ke baad aap ko bataya gaya tha Forever hamein itne paise kyun deta hai yahan pe hamein kaam kya karna hai. Dekho main explain kar ke aap ko samjhati hoon.</p>
-      <p>Khaadi pe sale lagi hui hai 50%. Maine aap se kaha dekho (naam) Khaadi pe sale lagi hai to aap wahan se ja ke teen char suit kharid lete ho. To ab mujhe batao maine aap ko recommend kiya to mujhe wahan se koi commission mila? Nahi mila na. To aap ne wahan se teen char suit kharide to kya Khaadi walon ne aap se yeh kaha ke aap ki income start ho gayi hai. Nahi kaha na.</p>
-      <p>To Forever mein aisa hota hai ke aap ke yahan se jo bhi product kharide ga to aap ko is ka commission mile ga. Yaani ek banda kharide ga to 30 hazar, do kharidein hain to 60 hazar aur agar teen kharidein hain to 90 hazar is tarah aap ka commission barhta rehta hai.</p>
-      <p>Ab partner kahan se aayein ge yeh sawal aap ke zehan mein aa raha ho ga ke kis ko delegate karna to partner kahan se aayein ge. Wo hamari team aap ko provide kare gi. Aap ko bahar se kuch bhi dhoondne ki zaroorat nahi hai.</p>
-      <p>For example main aap ko batati hoon. Lux company ho gayi, Sunsilk company ho gayi. Yeh apni product ki publicity kis se karwate hain? Celebrity ke through karwate hain. Celebrity to already ameer hai na. Main un ko paise kyun doon. To Forever yeh kehta hai common people ko yaani hamare jaison ko jin ke paas paise nahi hain. Wo hamein paise kyun de raha hai kyunki hum celebrity nahi hain. Hum kaam kar rahe hain to is liye product ki promotion kar rahe hain. Yahan par wahi baat aa gayi ke un ke through aana par jo bhi product kharide ga to aap ko is ka commission mile ga. Samajh aa gayi baat ki.</p>
-      <p>Is ke baad aap ko (ESBI) model ke baare mein bataya gaya tha. Duniya mein hum char tarike se kama sakte hain.</p>
-      <p>E -> employee: Yaani ke kisi ke under reh kar kaam karna.</p>
-      <p>S -> Self employee: Yaani chhota mota kaam karna jaise shopkeeper wagera. Lekin un ko confusion hoti hai wo kehte hain hum business kar rahe hain. Lekin yeh business nahi hota. Aap mujhe batao shopkeepers jaisa ke parchun ki dukaan ho gayi, sabzi ki dukaan ho gayi. Jo bhi chhoti moti dukaanein hain. Agar ek din wo bhi dukaan band kar dein to kya un ko income aaye gi? Nahi na to yeh business nahi dukaandari hai.</p>
-      <p>B -> Business owner: Yaani team build karna, passive income kamana.</p>
-      <p>I -> Investor: Investor duniya ke ameer tareen log hote hain. Jo badi badi stock market mein paisa invest karte hain. Aur aaram se baith ke khate hain. Thik ho gaya. Ab dekho Pakistan mein 95% log aise hote hain jo ES ke through kaam kar rahe hote hain. Aur sirf present income generate karte hain. Aur dekho jab main is business mein aayi thi to mujhe is model tak samajh nahi aaya tha. Kyunki mujhe bhi is ke difference ke baare mein kuch pata nahi tha ke job aur business mein kya farq hota hai. Kyunki main bhi is business mein as a jobinet hi aayi hoon. Yaani job mein aap ko na koi benefit hai bohat income bohat kam hoti hai. Jab yahan se meri pehli income aayi to tab ja ke mujhe business ke benefit ka pata chala. Ab main ghar mein apne bachon ke saath har cheez manage karte hue kaam karti hoon.</p>
-      <p>Second session mein aap ko product ke baare mein bataya jaye ga. Product saari bohat achi hain. Bohat amazing mazay ka session hone wala hai aap ne zaroor dekhna hai. Aap ke liye ek task hai ke aap ko kaun si product achi lagti hai. Aap ne mujhe batana ke ghoomne wali product achi lagi. Main bhi aap ko bataoon gi ke jab second session maine dekha tha to mujhe kaun si product pasand aayi thi. Aap khud use karna chaho ya apni family mein se kisi ko use karwana chaho to mujhe zaroor batana ke kaun si product aap ko sab se zyada amazing lagi thik ho gaya. Ab batch boat mein jitni bhi aane wali videos hain aap ne saath saath dekhni hain koi bhi miss nahi karni. Aur mujhe batao kal bhi isi time pe baat kar lein ok good ho gaya. Apna khayal rakhna bohat acha laga aap se baat kar ke apni duaon mein yaad rakhiye ga ok Allah Hafiz.</p>
-    </div>
+    <div class="text-box" id="followup-1-text-box"></div>
     <button class="btn-copy" id="copy-btn-followup-1">Copy Complete Call</button>
 
     <h3 class="medium-heading">Translate it</h3>
@@ -1097,7 +769,6 @@
   </div>
 </div>
 
-<!-- 4. Followup 2 Page -->
 <div class="internal-page" id="page-followup-2">
   <div class="page-content content-container">
     <div class="page-nav-row" style="width: 100%;">
@@ -1108,23 +779,7 @@
     <p class="small-text">Day 2 Followup _ Jab partner day 2 ka session deikh le to us se call ka time decide krke ye follow up krein or us se products ke barre mein poochein.</p>
     
     <h3 class="medium-heading">Complete Followup 2:</h3>
-    <div class="text-box" id="followup-2-text-box">
-      <p>• Assalamualaikum kasi hai…………….? </p>
-      <p>• Gg Allah pak ka karam hai ma bhi bilkul thek.</p>
-      <p>• Ap btay phr Ghar ma sab kasay hai / Study kasi chal rahi hai / Job pay day kaysa guzra? (question according to your partner category)</p>
-      <p>• Kya kr rhi thi? (Partner k sath bonding create kry means firstly apnay baray ma unhay btay then un say un k baray ma pochy …… Just like ma btao k basically hum 4 siblings hai 3 married hai ma sb say choti hn abi study kr rhi h ap btay ap kitnay siblings kya krtay hai)</p>
-      <p>• Kal wala session ap nay completely watch out kr lea tha?</p>
-      <p>• Phr btay kal walay session ma sb say amazing ap ko kya lga ?</p>
-      <p>• Ap ko mana ak task dea tha ap nay apnay leay ak product choose krni hai phr btay ap nay kon c product choose ki…</p>
-      <p>• Jb mana ya session watch out kea tha means jb ma ap k level pay thi tb mana Alo vera juice aur archi plus ko choose kea tha maray mind ma ya a rha tha k ma apni mama ko ya use krwao gi because es k bht benefits hotay sugar patients k leay ….. ap ko b same es trha apni famiky k leay koe product helpful lgi ho gi ……</p>
-      <p>• Acha ap k mind ma ak question a rha ho ga k yar mana products selling nae krni then mjy products k baray ma ku btaya ja rha ? Hayna aysa hi hai na? Ab dakho ak doctor hai kya doctor medicine sell krta hai? Nahi na but doctor k pass A to Z medicines ka deep knowledge hota hai ….. Ku k doctor ko pata ho k bhii ya medicine es bimari ko thek kr skti tbhi doctor patient ko recommend kr skay ga na …….. Same ap ko bhi apni company ka saray ka sara deep knowledge hona chaheay ta k ap ko apnay partner ko achay say deal krny ma asani ho skay.</p>
-      <p>• Ab thora sa ma ap ko working ka b clear kr dati hn … ak example say ma ap ko smjati hn For example ma doctor hn aur ap patient ap maray pass atay ho aur kehtay ho sunaira yar maray na kal say pait ma bht pain ho rha check kr k mjy medicine to likh dayn … ma ap ka checkup kr k ap ko medicine likh dati hn aur kehti hn k acha ap na ya medicine hai falan medical store say ja k khareed lo ….. ap mjy mari checkup ki fee day k medical store say medicine lay kr aur kha latay ho jis s ap k pait ka dard thek ho jata hai …… Ab es ma kitnay logo ka kam howa? 3 logo ka (Doctor ko fee mel gai medical store walay ki medicine sell ho gai aur patient ki bimari ka hal ho gya) same ap nay yaha par doctor wala kam krna hai …. Ab thori mazeed working clear hoe?</p>
-      <p>• Acha manay na ap ko task send kea hai us ma ak question hai ESBI model ka us ka knowledge hai ap ko? Ma thora sa ap ko explain krti hn E: Employee (Jobians) S: Self employee (Shop keepers , Doctors etc) B: Bussiness Owner I: Investor Ab jo E aur S hai na ya assay log hotay hai jinko actively kam krna parta hai means ya kam kray gay to income ay gi nae kray gay to nahi ay aur in ko physically present hona prta …. Aur B and I ya assay log hotay hai jin ko physically kahi present nae hona prta ku k in k under jo log kam kr rhy inho nay unhay monitor krna hai just aur yahi log passive income earn kr rhy hoty…. Aur Pakistan k 95% log E and S ma fall krtay hai jb k just and just 5% log B and I ma fall krtay hai aur yahi log Pakistan ma Financially stable hai….</p>
-      <p>• Forever k 2 projects k baray ma ap ko btaya gya tha ak tha health and second tha wealth …. Yani k Forever hmay health b provide krta hai sath hi sath wealth bhi (Hmay paysa b dayta hai sath ma hmay sehat bhi dayta hai jo k Pakistanio ki sb say bri zrort hai)</p>
-      <p>• Ab jo aj wala session hai na bht hi amazing hai jis ma ap ko ya btaya jay ga k forever ma kon kon say levels hai aur us levels pay hum kitna kitna aur kasay earn kr sktay hai…. Bht achay say watch krna hai ku k bohat zayada important session hai to ap nay exact time pay copy pen k sath ready rehna hai thek hai….</p>
-      <p>• Acha ….. kal ki call ka bhi yahi time decide kr latay hai ese time ma ap ko call krn gi aur 5 mint pehlay ap nay mjy reminder zror dayna hai ok…</p>
-      <p>• Chalay g apna bht sara khayal rakhna hai aur achay say apnay notes ready krnay hai inshaAllah kal bt hoti hai FiamanAllah Allah Hafiz Dear….</p>
-    </div>
+    <div class="text-box" id="followup-2-text-box"></div>
     <button class="btn-copy" id="copy-btn-followup-2">Copy Complete Call</button>
 
     <h3 class="medium-heading">Translate it</h3>
@@ -1138,7 +793,6 @@
   </div>
 </div>
 
-<!-- 5. Followup 3 Page -->
 <div class="internal-page" id="page-followup-3">
   <div class="page-content content-container">
     <div class="page-nav-row" style="width: 100%;">
@@ -1149,23 +803,7 @@
     <p class="small-text">Day 3 Followup _ Jab partner day 3 ka session deikh le to us se time decide krke ye follow up krein or knowledge test ke barre mein batyein.</p>
     
     <h3 class="medium-heading">Complete Followup 3:</h3>
-    <div class="text-box" id="followup-3-text-box">
-      <p>• Assalamualaikum kasi hai…………….? </p>
-      <p>• Gg Allah pak ka karam hai ma bhi bilkul thek.</p>
-      <p>• Ap btay phr Ghar ma sab kasay hai / Study kasi chal rahi hai / Job pay day kaysa guzra? (question according to your partner category)</p>
-      <p>• Kya kr rhi thi? (Partner k sath bonding create kry means firstly apnay baray ma unhay btay then un say un k baray ma pochy …… Just like ma btao k basically hum 4 siblings hai 3 married hai ma sb say choti hn abi study kr rhi h ap btay ap kitnay siblings kya krtay hai)</p>
-      <p>• Kal wala session ap nay completely watch out kr lea tha?</p>
-      <p>• Phr btay kal walay session ma sb say amazing ap ko kya lga ?</p>
-      <p>• Han g bhiii levels ki samaj a gai thi? Ma again ap ko guide kr dati hn…. Ab dakhay agar ap knowledge test clearify krty ho achay grades ma then ap ki id create ki jati hai forever pay aur ap ko next learning sekhai jati hai k ap nay agay partners ko deal and guide kasay krna hai to wo ap ka level hota hai prefer customer ka level , then ap ka 2nd level hota hai Assistant supervisor level , us k bd 3rd level hota hai Supervisor level es level pay ap ki passive income start ho jati hai jo k near 1.5 lacs hoti hai , then Assistant manager level hota hai and last pay dream level jo k manager level hota hai waha pay ap ki passive income near near 5 to 7 lacs hoti …(Agar partner educated hai to usay thora sa ccs ka bta dayn k es level pay itnay ccs hotay aur itnay ccs hotay otherwise nae btana)</p>
-      <p>• Agar partner pochay k mam ya ccs kya hotay ap nay btana hai k mam ccs basically forever ki currency hai ku k forever ma to har country k log work kr rhay hai to forever nay apni currency introduce krwai jisay cc kehtay hai….</p>
-      <p>• Acha mjy ya btay ap ko apni zati gari/car buy krnay ka dream hai? Ab dakho forever ap ka ya dream fulfil krta … ap ko session ma car plan levels ka btaya ho car plan level 1 , level 2 , level 3…… Level 1 pay ap ko forever ki trf say 36 months yani k 3 years tk per month ap ko 400 dollars meltay hai(jo k 40 lacs plus bnta Pakistani) , level 2 pay ap ko forever ki trf say 36 months yani k 3 years tk ap ko har month 600 dollars meltay hai(jo k 60 lacs plus bnta Pakistani) and level 3 pay ap ko 36 months yani k 3 years tk forever ki trf say 800 dollars meltay hai(jo k 80 lacs plus bnta Pakistani)…. Ab ap ki apni choice hai per month amount use krtay jao ya after 3 years khud ki zati car lay lo…..</p>
-      <p>• Acha mjy na ghomnay phirnay ka bht zayada shok hai ap ko hai? Aur same ya shok b ap ka forever fulfil krta …. Ap ko forever ki taraf sy international tour melta wo b fully free aur ap ko to melta hi melta hai sath ma ap ki family ka ak member bhi bilkul free of cost jata hai , ab mazay ki bt waha pay jo shopping krni hai us ka bhi card hmay forever ki trf say melta hai</p>
-      <p>• Ab ap k mind ma ak question a rha ho ga k mam forever hmay itna kch ku provide krta…. Ab dakho ya jo hum lux soap ki adds dakhtay hai waha pay cpmpanuy nay ak celebrity ko hire kea hota aur wo unhay ak choti c ad ka lacs ma pay krtay …. Ab forever kehta hai k maray celebrity ap log khud ho ap log maray business ko promot kro aur ma ap ko financialy support krn ga aur ap logo k dreams puray krnay ma ap ko support krn ga..</p>
-      <p>• Ab itna sb kch hasil krnay k lea yap ka first step hai hmari CEO manager Husna Nasir ki personal mentorship hasil krna , ab agar ap ya hasil kr latay ho to ap k leay to kamal dhamal ho jay ga mtlb kehtay hai na insan k hath ma jado ki chari a jana same ap k pass b jadu ki chari a jay gi aur ap bht kam arsay ma bht achay say grow kr pao gay…. Us k lea yap ko A plus grade k sath test qualify krna hog a….Ap ko ma thoraa sab ta dati hn k mam Husna basically hai kon , mam Husna hmari team ki manager hai unho nay es platform ko join kea tha 1.5 years back multan city s belong krti hai aur ap ko pata hai un ka just last year ka cheque kitnay ka tha? You cant imagine MashaAllah MashaAllah 15 lacs 45 thousand 5 hundred 20 rupees ka… Aur unho nay itnay kam arsay ma ya sb kasay achieve kea yahi wo ap ko personal mentorship ma sekhati hai….. Alhamdullilah Alhamdullilah mana bhi mam ki personal mentorship hasil kit hi ese leay itna achay say grow kea</p>
-      <p>• Ab ap nay na zoom app download kr lani hai aur exact time pay ready rehna hai hmari director ap ka test lay gi ….. exact time pay ma aap ko link bhjo gi ap nay link ko click krna hai aur apna name likh k agay by likh k mara name likh k enter ho jana hai …. Aur mam jo jo question kray chat box ma answer type krty jana hai ok…..</p>
-      <p>• Achay say tayari kray aur Achay grades lay ta k ap ko mam ki personal mentorship mel skay thek hai? Agar kch bhi smj nae ata mj say again msg pay poch lejeay ga thek hai…</p>
-      <p>• Chalay g best of luck achay say test deejay ga ok g Allah pak ap ko kamiyab kray amen Allah hafiz Fiaman Allah dear.</p>
-    </div>
+    <div class="text-box" id="followup-3-text-box"></div>
     <button class="btn-copy" id="copy-btn-followup-3">Copy Complete Call</button>
 
     <h3 class="medium-heading">Translate it</h3>
@@ -1179,7 +817,6 @@
   </div>
 </div>
 
-<!-- 6. K. Test Guide Page -->
 <div class="internal-page" id="page-k-test-guide">
   <div class="page-content content-container">
     <div class="page-nav-row" style="width: 100%;">
@@ -1211,7 +848,6 @@
   </div>
 </div>
 
-<!-- 7. K. Test Schedule Page -->
 <div class="internal-page" id="page-k-test-schedule">
   <div class="page-content content-container">
     <div class="page-nav-row" style="width: 100%;">
@@ -1229,14 +865,12 @@
       </div>
     </div>
     
-    <div class="result-area" id="result-area" style="margin-top: 1rem; width: 100%; min-height: 50px; display: flex; align-items: center; padding: 1rem; border-radius: 8px; font-size: 1.1rem; font-weight: 500; background: #f7f3fb; color: var(--purple); display: none;"></div>
+    <div class="result-area" id="result-area" style="margin-top: 1rem; width: 100%; min-height: 50px; display: none; padding: 1rem; border-radius: 8px; font-size: 1.1rem; font-weight: 500; background: #f7f3fb; color: var(--purple);"></div>
 
     <button class="btn-generate" id="open-img-modal-btn" style="margin-top: 1rem; width: 100%;">Get Full Image</button>
-
   </div>
 </div>
 
-<!-- 8. K. Test Notes Page -->
 <div class="internal-page" id="page-k-test-notes">
   <div class="page-content content-container">
     <div class="page-nav-row" style="width: 100%;">
@@ -1247,36 +881,7 @@
     <p class="small-text">Give these notes or image to your member fir better preparation of Knowledge Test.</p>
     
     <h3 class="medium-heading">Complete Guide</h3>
-    <div class="text-box" id="k-test-notes-text-box">
-      <p><strong>*Knowledge Test Notes*</strong></p>
-      <p>INTRODUCING ASSABIQUUN<br>ASSABIQUUN is a leading youth-driven community affiliated with Forever Living Products Pvt. Ltd. It empowers young individuals to build income through a purpose-driven business model. Ranked #1 in Pakistan and among the Top 5 in the Middle East region, ASSABIQUUN was founded by Muhammad Hasnat, Hussna Nasir, and Laiba Nasir.</p>
-      <p>■ Company Overview<br>_Start_ 13 may 1978 (47 years)<br>Founder: Rex Maughan<br>Current CEO: Gregg Maughan<br>Global Offices: 3,000+<br>Headquarters: Arizona, USA<br>Established in Pakistan: 2019<br>Pakistan Office Location: G1 Block 237, Johar Town, Lahore<br>Director of FLP Pakistan: Shahbaz Butt<br>Two Projects: Health and Wealth</p>
-      <p>■ Industries Covered by Forever<br>Skincare<br>Personal Care<br>Weight Management<br>Animal Care<br>Nutrition</p>
-      <p>■ Product Highlights<br>First Product: Aloe Vera<br>Current Product Range: 300+<br>Key Products:<br>- Aloe Vera<br>- Bee Honey (75% market share)<br>- Argi+ (includes ingredients linked to 3 Nobel Prizes)<br>Recommended by top 10 global doctors for heart health.</p>
-      <p>Product Nature: 100% Organic & Chemical-Free<br>Aloe Vera Plantation: Dallas, Texas, USA<br>Honey production in Spain (mountain).</p>
-      <p>■ Global Reach<br>Presence: 170+ countries<br>Top 3 Performing Countries:<br>- Japan<br>- India<br>- USA</p>
-      <p>■ Business Basics<br>FBO: Forever Business Owner<br>Business ID: 12-digit e-license upon registration</p>
-      <p>Work Areas:<br>- Health through product use<br>- Wealth through business development<br>Forever's Turnover: $445 Billion</p>
-      <p>ESBI Quadrant Explanation<br>E – Employee<br>S – Self-Employed<br>B – Business Owner<br>I – Investor</p>
-      <p>■ Income Types<br>Active Income: Requires continuous effort/work<br>Passive Income: Earned on an ongoing basis, even without active effort (e.g., network marketing)</p>
-      <p>■ Case Credit (CC)<br>Full Form: Case Credit (Common Currency)<br>Purpose: Standardizes business operations across 170+ countries with different local currencies</p>
-      <p>■ Career Levels<br>Preferred Customer<br>Assistant Supervisor 2CC<br>Supervisor 10CC<br>Assistant Manager 60CC<br>Manager 120CC/150CC</p>
-      <p>Manager Level: Also known as the "Dream Level"<br>Monthly Income Potential: PKR 300,000 – 700,000+<br>Unlocks all major incentives</p>
-      <p>■ Incentives After Manager Level<br>Car Plan<br>Global Rally<br>World Tours<br>Gem Bonus<br>Chairman Bonus</p>
-      <p>International tours in one year? 2 (Eagle Manager Retreat EMR and Forever global rally FGR)</p>
-      <p>■ Certifications<br>International Aloe Science Council<br>M Halal<br>Cruelty-Free<br>Islamic Seal of Approval</p>
-      <p>■ Recognition<br>Listed in the INC 500 (Top 10 companies in the USA).</p>
-      <p>■ Difference: Traditional Business vs Network Marketing</p>
-      <p>*Traditional Business*<br>1. High Capital Investment<br>2. Local Reach<br>3. Limited Time Freedom<br>4. Active Income Only</p>
-      <p>*Network Marketing Business*<br>1. Low Capital<br>2. Global Reach<br>3. High Time Freedom<br>4. Active + Opportunity for Passive Income</p>
-      <p>■ Security<br>Forever provides: 3 Generation Security (business and income can be inherited).</p>
-      <p>*FLP is vertically integrated* Means: No third party involves the company itself doing everything from manufacturing, labeling, packaging and transportation.</p>
-      <p>Benefits of Forever ToothGel:<br>1. Fluoride-free – safe for adults and children<br>2. Provides long-lasting freshness<br>3. Gentle on sensitive teeth and gums<br>4. Removes stains naturally<br>5. Helps with sore throat infections<br>6. Useful for minor skin burns</p>
-      <p>*Carplans* ( 3 levels)</p>
-      <p>*Carplan level 1*<br>( 400$(1lac 11k) per month for 36 months... 3years)</p>
-      <p>*Carplan level 2*<br>( 600$(1lac 66k)per month for 36 months... 3 years)</p>
-      <p>*Carplan level 3*<br>( 800$(2lac22k) per month for 36 months.... 3years)</p>
-    </div>
+    <div class="text-box" id="k-test-notes-text-box"></div>
     <button class="btn-copy" id="copy-btn-k-test-notes">Copy Complete Guide</button>
 
     <h3 class="medium-heading">Translate it</h3>
@@ -1287,10 +892,51 @@
       <img src="https://raw.githubusercontent.com/haleemanoorcollection-glitch/images/main/AssabiqQuun%20Knowledge%20Test%20Infographic.png" alt="Knowledge Test Notes">
       <button class="btn-download" id="download-img-k-test-notes" data-img="https://raw.githubusercontent.com/haleemanoorcollection-glitch/images/main/AssabiqQuun%20Knowledge%20Test%20Infographic.png" data-name="Knowledge_Test_Notes.png">Download it</button>
     </div>
+
+    <!-- INCOME CALCULATOR ADDED HERE - CHANGE 3 -->
+    <div style="width: 100%; margin-top: 3rem; padding: 1.5rem; background: #fff; border: 2px solid var(--purple); border-radius: 12px;">
+      <h3 class="medium-heading-center">Income & Car Plan Calculator</h3>
+      
+      <div style="margin-bottom: 1.5rem;">
+        <label class="tool-label">Career Level (Slide to Change)</label>
+        <input type="range" id="levelSlider" min="0" max="4" value="2" style="width: 100%; height: 8px; accent-color: var(--purple); margin-bottom: 0.5rem;" oninput="updateLevelCalc()">
+        <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); font-weight: 600;">
+          <span>PC</span><span>A.Sup</span><span>Sup</span><span>A.Mgr</span><span>Mgr</span>
+        </div>
+      </div>
+
+      <div style="background: #f7f3fb; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+        <div style="font-size: 0.75rem; color: var(--muted); font-weight: 700; text-transform: uppercase;">Level</div>
+        <div id="calc-level-name" style="font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--purple); font-weight: 700; margin: 0.3rem 0;">Supervisor Level</div>
+        <div style="font-size: 0.75rem; color: var(--muted); font-weight: 700; text-transform: uppercase; margin-top: 0.8rem;">Monthly Income Potential</div>
+        <div id="calc-income" style="font-size: 1.5rem; color: var(--purple); font-weight: 800;">PKR 150,000+</div>
+        <div id="calc-type" style="font-size: 0.85rem; color: #15803d; font-weight: 600; margin-top: 0.3rem;">Passive Income Starts at This Level</div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem;">
+        <button class="calc-car-tab active" onclick="selectCarCalc(0, this)" style="padding: 0.7rem; border: 2px solid var(--purple); background: var(--purple); color: #fff; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 700;">$400<br><span style="font-size: 0.7rem;">Level 1</span></button>
+        <button class="calc-car-tab" onclick="selectCarCalc(1, this)" style="padding: 0.7rem; border: 2px solid var(--purple); background: #fff; color: var(--purple); border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 700;">$600<br><span style="font-size: 0.7rem;">Level 2</span></button>
+        <button class="calc-car-tab" onclick="selectCarCalc(2, this)" style="padding: 0.7rem; border: 2px solid var(--purple); background: #fff; color: var(--purple); border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 700;">$800<br><span style="font-size: 0.7rem;">Level 3</span></button>
+      </div>
+
+      <div style="background: var(--purple); color: #fff; padding: 1rem; border-radius: 8px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+          <span style="font-size: 0.8rem;">Monthly (USD)</span>
+          <strong id="calc-car-usd">$400</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+          <span style="font-size: 0.8rem;">Monthly (PKR)</span>
+          <strong id="calc-car-pkr">~PKR 111,000</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.3);">
+          <span style="font-size: 0.8rem;">36 Months Total</span>
+          <strong id="calc-car-total">PKR 40 Lakh+</strong>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- 9. Ready Congrats Msg Page -->
 <div class="internal-page" id="page-ready-congrats">
   <div class="page-content content-container">
     <div class="page-nav-row" style="width: 100%;">
@@ -1300,32 +946,39 @@
     <h1>Ready Congrats Msg</h1>
     <p class="small-text">Steps to ready the Congratulation Message</p>
     
-    <input type="text" id="input-member-name" class="input-box" placeholder="Member name">
-    <input type="text" id="input-member-grade" class="input-box" placeholder="Member grade">
-    <button class="btn-generate" id="generate-msg-btn">Generate Msg</button>
+    <div class="tool-card">
+      <label class="tool-label">Member Name</label>
+      <input type="text" id="cert-member-name" class="tool-input" placeholder="Enter member name" oninput="updateCertificate()">
+      
+      <label class="tool-label">Member Grade</label>
+      <input type="text" id="cert-member-grade" class="tool-input" placeholder="Enter grade (e.g. A+, A, B)" oninput="updateCertificate()">
+      
+      <label class="tool-label">Font Selection</label>
+      <select id="cert-font-select" class="tool-input" onchange="updateCertificate()">
+        <option value="Playfair Display">Playfair Display (Classic)</option>
+        <option value="Cinzel">Cinzel (Executive)</option>
+        <option value="Great Vibes">Great Vibes (Elegant)</option>
+        <option value="Alex Brush">Alex Brush (Script)</option>
+        <option value="Sacramento">Sacramento (Signature)</option>
+      </select>
 
-    <div class="text-box" id="generated-msg-box" style="height: auto; min-height: 250px; display: none; background: #f7f3fb; color: #111; white-space: pre-wrap;">
-      <!-- Generated text will appear here -->
-    </div>
-    <button class="btn-copy" id="copy-btn-ready-congrats" style="display: none; margin-top: 1rem;">Copy Msg</button>
+      <label class="tool-label">Live Certificate Preview</label>
+      <div style="padding: 10px; background: #f8f9fa; border-radius: 8px; text-align: center; margin-bottom: 1.5rem;">
+        <canvas id="cert-canvas" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);"></canvas>
+      </div>
 
-    <div style="width: 100%; border: 2px solid var(--purple); border-radius: 12px; padding: 1.5rem; margin-top: 3rem; background: #fcfaff;">
-      <h3 class="medium-heading-center" style="margin-bottom: 1.5rem;">How to make poster</h3>
-      <p style="font-size: 1rem; line-height: 1.6; color: #333; margin-bottom: 1rem;">Download the template image 👇</p>
-      <ol style="padding-left: 1.5rem; margin-bottom: 1.5rem; font-size: 1rem; line-height: 1.6; color: #333;">
-        <li>Open Chatgpt.</li>
-        <li>Give Template Image to Chatgpt.</li>
-        <li>Tell the name of member.</li>
-        <li>Ask it to write perfectly the name of member at the blank____.</li>
-        <li>Download final image & send to your member with his msg.</li>
-      </ol>
-      <img src="https://raw.githubusercontent.com/haleemanoorcollection-glitch/images/main/IMG-20261028-WA0034(3).jpg" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;" alt="Poster Template">
-      <button class="btn-download" id="download-img-ready-congrats" data-img="https://raw.githubusercontent.com/haleemanoorcollection-glitch/images/main/IMG-20261028-WA0034(3).jpg" data-name="Poster_Template.jpg" style="width: 100%;">Download Template</button>
+      <label class="tool-label">Congratulations Message</label>
+      <textarea id="cert-msg-box" class="tool-input" style="height: 200px; resize: none;" readonly></textarea>
+
+      <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+        <button class="tool-btn-main" onclick="downloadCertificate()">Download Image</button>
+        <button class="tool-outline-btn" onclick="copyCertMessage()">Copy Message</button>
+      </div>
+      <button class="tool-btn-main tool-btn-green" style="margin-top: 1rem;" onclick="shareCertWhatsApp()">WhatsApp Share Both</button>
     </div>
   </div>
 </div>
 
-<!-- 10. Congratulations Call Page -->
 <div class="internal-page" id="page-congrats-call">
   <div class="page-content content-container">
     <div class="page-nav-row" style="width: 100%;">
@@ -1336,20 +989,7 @@
     <p class="small-text">New Congratulation Call __ Take this call after result of knowledge test.</p>
     
     <h3 class="medium-heading">Complete Congratulation Call:</h3>
-    <div class="text-box" id="congrats-call-text-box">
-      <p>Assalamualaikum</p>
-      <p>Aqsa (partner name) kasi hai ap thek hai? Oh MashaAllah mashaAllah many many many congratulations may Allah pak bless you, Allah pak agay bhi ap k leay asani k mamlat krayn …. Aur ap btae kitni excited hai? Family me kis kis k sath discuss kia ap ny? MashaAllah sy you are lucky one k itnay saray logo ma say ap select hoe hai ap nay kal crowd dakha hi tha k kitnay zayada log thay un ma say just and just 20 to 25 partners ko select kia h gaya hai Jo agy further hmary sath proceed kren Gy or advanced learning & personal mentorship Ka part bny Gy Jo k free of cost h</p>
-      <p>Personal mentorship k 5 days mein aap ko sirf theory nahi, balke complete practical business training di jayegi. Aap ko step by step sikhaya jayega ke working professionally kaise start krni hai, prospects ko kis tarah deal karna hai, business opportunity or product information confidently kaise share karni hai, follow-up kaise karna hai, aur daily working ko kis tarah manage aur improve karna hai.</p>
-      <p>Is mentorship ki ab se khas bt ye hai ke aap ko hamare experienced Mentors, CEO, Managers, Senior Leaders personally guide karenge Unhon ne khud isi system par kaam karke strong results achieve kiye hain, so woh apna practical experience, proven strategies & best practices aap ke sath share karenge. Is tarah real-life guidance sy aap ki learning BHT best ho jae gi</p>
-      <p>Alhamdulillah, isi mentorship system ke zariye bohot se logon ne apni communication, leadership aur business skills ko develop kiya hai aur aaj woh five-figure aur six-figure income generate kar rahe hain. Hamara maqsad sirf information dena nahi, balki aap ko ek skilled aur confident business builder banana hai.</p>
-      <p>Isi training ke doran aap ko different working modules, practical exercises aur step-by-step guidance di jayegi, taake jab aap field mein kaam shuru karein to aap ke paas sirf knowledge hi nahi, balki us knowledge ko effectively implement karne ki capability bhi ho.
-      Agar aap is mentorship ko seriousness k sath follow karenge or apne mentors ki guidance ke mutabiq consistently action lenge, to In Sha Allah aap bhi Forever mein apne goals aur dreams ko achieve karne ki strong foundation bana lenge.</p>
-      <p>Us K bad Jab aap apni working start karenge, to naturally aap ko business aur products ki information interested logon ke sath share karni hogi. Is ke liye sab se important cheez quality prospects (leads) hain. Agar prospects hi available na hon, to practical working start karna aur results generate karna mushkil ho jata hai.
-      Isi liye hmari team ki taraf se Leads Activation Fee Rs. 2,000 rakhi gayi hai. JB ap apna business start KR Lo Gy to Is payment ki ap ko quality leads provide ki jati hain, jin par aap seniors ki mentorship aur guidance ke sath proper follow-up aur working karte hain.
-      In leads par kaam karte hue aap apni earning generate karne ka process start karte hain.</p>
-      <p>So mentorship Ka part banny k liye leads activation fee ki requirement hai management ki side sy ap k business k liye</p>
-      <p>Because mentorship ki access just serious partners KO hi mil skti hain. So leads payment KR k slip share krni or undertaking form share KR rhi hn ap ko wo fill KR k slip k sath share KR den us k bad hi ap KO agy next proceed krwaya jae ga.</p>
-    </div>
+    <div class="text-box" id="congrats-call-text-box"></div>
     <button class="btn-copy" id="copy-btn-congrats-call">Copy Complete Call</button>
 
     <h3 class="medium-heading">Translate it</h3>
@@ -1363,7 +1003,6 @@
   </div>
 </div>
 
-<!-- 11. 2k Billing Guide Page -->
 <div class="internal-page" id="page-2k-billing">
   <div class="page-content content-container">
     <div class="page-nav-row" style="width: 100%;">
@@ -1374,22 +1013,13 @@
     <p class="small-text">Follow these steps after the Congratulation Call.</p>
     
     <div class="step-list">
-      <div class="step-item">
-        <div class="step-number-circle circle-grey">1</div>
-        <div class="step-content">Congratulation call ke baad apni upline se payment QR code or undertaking form lein.</div>
-      </div>
-      <div class="step-item">
-        <div class="step-number-circle circle-orange">2</div>
-        <div class="step-content">Apne member ko QR code send krein or payment instructions de(like must give screenshot after payment).</div>
-      </div>
-      <div class="step-item">
-        <div class="step-number-circle circle-grey">3</div>
-        <div class="step-content">Member se screenshot leker upline ko dein or confirm krein ke payment send ho gai hai.</div>
-      </div>
+      <div class="step-item"><div class="step-number-circle circle-grey">1</div><div class="step-content">Congratulation call ke baad apni upline se payment QR code or undertaking form lein.</div></div>
+      <div class="step-item"><div class="step-number-circle circle-orange">2</div><div class="step-content">Apne member ko QR code send krein or payment instructions de(like must give screenshot after payment).</div></div>
+      <div class="step-item"><div class="step-number-circle circle-grey">3</div><div class="step-content">Member se screenshot leker upline ko dein or confirm krein ke payment send ho gai hai.</div></div>
     </div>
     <p style="width: 100%; margin-bottom: 2rem; color: #333; font-weight: 600;">Note: Ager member shop se payment kre to pehle lazmi apni upline se confirm kre.</p>
 
-    <button class="btn-purple" id="open-2k-billing-modal" style="margin-bottom: 2rem; width: 100%; max-width: 350px; border-radius: 8px; background: var(--purple); color: #fff; border: 2px solid var(--purple); padding: 0.9rem 2.5rem; font-size: 1.1rem;">Full 2k billing Guide</button>
+    <button class="btn-generate" id="open-2k-billing-modal" style="margin-bottom: 2rem; width: 100%; max-width: 350px;">Full 2k billing Guide</button>
 
     <div class="image-section">
       <h3 class="medium-heading-center">Image</h3>
@@ -1401,7 +1031,6 @@
   </div>
 </div>
 
-<!-- 12. Undertaking Form Page -->
 <div class="internal-page" id="page-undertaking">
   <div class="page-content content-container">
     <div class="page-nav-row" style="width: 100%;">
@@ -1409,108 +1038,186 @@
       <button class="btn-back-home go-home-btn">Back to Home</button>
     </div>
     <h1>Undertaking Form</h1>
-    <p class="small-text">Give this form to your members and he/she must fill all the blanks (name,upline name,team head name [ E.g. Madiha Ghazal] ,Signature & Date)</p>
+    <p class="small-text">Give this form to your members and he/she must fill all the blanks.</p>
     
-    <h3 class="medium-heading">Methods to fill it:</h3>
-    <div class="step-list">
-      <div class="step-item">
-        <div class="step-number-circle circle-grey">1</div>
-        <div class="step-content">First print this paper and fill and capture image and send to upline.</div>
+    <div class="tool-card">
+      <label class="tool-label">Your Signature</label>
+      <div id="uf-sig-trigger" style="border: 1.5px dashed var(--purple); border-radius: 8px; padding: 15px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; margin-bottom: 1rem;" onclick="openSigModal()">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path></svg>
+          <div>
+            <span style="font-weight: 600; color: var(--purple); display: block;" id="uf-sig-text">Add Signature</span>
+            <span style="font-size: 0.8rem; color: var(--muted);" id="uf-sig-sub">Tap to draw or type</span>
+          </div>
+        </div>
+        <span id="uf-sig-badge" style="background: #f1eef5; color: var(--purple); padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 600;">Add</span>
       </div>
-      <div class="step-item">
-        <div class="step-number-circle circle-orange">2</div>
-        <div class="step-content">Write all test on paper and then fill it , capture and send to upline</div>
+
+      <label class="tool-label">Member Name</label>
+      <input type="text" id="uf-member-name" class="tool-input" placeholder="Enter your full name" oninput="updateUFPreview()">
+      
+      <label class="tool-label">Upline Name</label>
+      <input type="text" id="uf-upline-name" class="tool-input" placeholder="Enter upline name" oninput="updateUFPreview()">
+      
+      <label class="tool-label">Team Head Name</label>
+      <input type="text" id="uf-team-head" class="tool-input" value="Mam Madiha Ghazal" oninput="updateUFPreview()">
+      
+      <label class="tool-label">Date (Auto Live)</label>
+      <input type="text" id="uf-date" class="tool-input" oninput="updateUFPreview()">
+
+      <label class="tool-label">Live Form Preview (Tap text to drag & resize)</label>
+      <div style="padding: 10px; background: #f8f9fa; border-radius: 8px; text-align: center; margin-bottom: 0.5rem;">
+        <canvas id="uf-canvas" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); touch-action: none;"></canvas>
       </div>
-      <div class="step-item">
-        <div class="step-number-circle circle-grey">3</div>
-        <div class="step-content">Fill Online and send to upline.</div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding: 0.6rem; background: #f7f3fb; border-radius: 6px;">
+        <span id="uf-selected-label" style="font-size: 0.8rem; color: var(--purple); font-weight: 600;">Tap any text on form to adjust</span>
+        <div style="display: flex; gap: 0.4rem;">
+          <button type="button" class="tool-outline-btn" style="padding: 0.3rem 0.8rem; font-size: 0.85rem;" onclick="changeUFSize(-2)">A-</button>
+          <button type="button" class="tool-outline-btn" style="padding: 0.3rem 0.8rem; font-size: 0.85rem;" onclick="changeUFSize(2)">A+</button>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+        <button class="tool-btn-main" onclick="downloadUFForm()">Download Form</button>
+        <button class="tool-btn-main tool-btn-green" onclick="shareUFWhatsApp()">Send on WhatsApp</button>
       </div>
     </div>
+  </div>
+</div>
 
-    <h3 class="medium-heading">Complete Guide</h3>
-    <div style="display: flex; flex-direction: column; gap: 1rem; width: 100%; margin-bottom: 2rem;">
-      <button class="btn" id="open-uf-guide-modal" style="width: 100%; max-width: 100%;">Complete U.F Guide</button>
-      <button class="btn" id="open-uf-urdu-modal" style="width: 100%; max-width: 100%;">Urdu Translation</button>
+<div class="internal-page" id="page-business-card">
+  <div class="page-content content-container">
+    <div class="page-nav-row" style="width: 100%;">
+      <button class="back-btn go-home-btn">← Back to Home</button>
+    </div>
+    <h1>Digital Business Card</h1>
+    <p class="small-text">Create your premium executive business card</p>
+
+    <div class="tool-card">
+      <label class="tool-label">Profile Photo (Required)</label>
+      <div style="display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; align-items: center;">
+        <input type="file" id="bc-photo" accept="image/*" style="display: none;" onchange="handleBCPhoto(event)">
+        <button class="tool-outline-btn" onclick="document.getElementById('bc-photo').click()">Upload Photo</button>
+        <span id="bc-photo-status" style="font-size: 0.9rem; color: var(--muted);">No photo selected</span>
+      </div>
+
+      <label class="tool-label">Full Name</label>
+      <input type="text" id="bc-name" class="tool-input" placeholder="e.g. Ali Khan">
+      
+      <label class="tool-label">Current Level / Rank</label>
+      <input type="text" id="bc-level" class="tool-input" placeholder="e.g. Supervisor">
+      
+      <label class="tool-label">City</label>
+      <input type="text" id="bc-city" class="tool-input" placeholder="e.g. Lahore">
+      
+      <label class="tool-label">WhatsApp Number</label>
+      <input type="tel" id="bc-phone" class="tool-input" placeholder="e.g. 03001234567">
+
+      <button class="tool-btn-main" onclick="generateBCCards()">Generate Cards</button>
     </div>
 
-    <div class="image-section">
-      <h3 class="medium-heading-center">Download Form</h3>
-      <img src="https://raw.githubusercontent.com/haleemanoorcollection-glitch/images/main/IMG-20261024-WA0016(1).jpg" alt="Undertaking Form">
-      <button class="btn-download" id="download-img-uf" data-img="https://raw.githubusercontent.com/haleemanoorcollection-glitch/images/main/IMG-20261024-WA0016(1).jpg" data-name="Undertaking_Form.jpg">Download Form</button>
-    </div>
-
-    <div class="image-section">
-      <h3 class="medium-heading-center">Image Notes</h3>
-      <img src="https://raw.githubusercontent.com/haleemanoorcollection-glitch/images/main/Undertaking%20Form%20Guide%20Infographic.png" alt="Undertaking Form Guide">
-      <button class="btn-download" id="download-img-uf-notes" data-img="https://raw.githubusercontent.com/haleemanoorcollection-glitch/images/main/Undertaking%20Form%20Guide%20Infographic.png" data-name="Undertaking_Form_Guide.png">Download it</button>
+    <div id="bc-output" style="display: none;">
+      <div class="tool-card">
+        <h3 class="medium-heading-center">Black & Gold Edition</h3>
+        <canvas id="bc-canvas-black" style="width: 100%; height: auto; margin-bottom: 1rem; border-radius: 8px;"></canvas>
+        <button class="tool-btn-main" onclick="downloadBCCard('bc-canvas-black', 'Black_Gold')">Download</button>
+      </div>
+      <div class="tool-card">
+        <h3 class="medium-heading-center">White & Gold Edition</h3>
+        <canvas id="bc-canvas-white" style="width: 100%; height: auto; margin-bottom: 1rem; border-radius: 8px;"></canvas>
+        <button class="tool-btn-main" onclick="downloadBCCard('bc-canvas-white', 'White_Gold')">Download</button>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- =========================================
-     MODALS
-     ========================================= -->
-<!-- Image Modal (K.Test Schedule) -->
-<div class="modal-overlay" id="img-modal-overlay">
+<div class="internal-page" id="page-contact-saver">
+  <div class="page-content content-container">
+    <div class="page-nav-row" style="width: 100%;">
+      <button class="back-btn go-home-btn">← Back to Home</button>
+    </div>
+    <h1>Smart Contact Saver</h1>
+    <p class="small-text">Save leads directly to your mobile contacts</p>
+
+    <div class="tool-card">
+      <label class="tool-label">Date of Forms (Auto-Added)</label>
+      <input type="text" id="cs-date" class="tool-input">
+
+      <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+        <button class="tool-btn-main" id="btn-cs-scan" onclick="switchCSTab('scan')" style="background: var(--purple);">Image Scan</button>
+        <button class="tool-outline-btn" id="btn-cs-single" onclick="switchCSTab('single')">Single Contact</button>
+      </div>
+
+      <div id="cs-scan-panel">
+        <label class="tool-outline-btn" for="cs-image-upload" style="display: block; text-align: center; margin-bottom: 1rem;">Upload Leads Image</label>
+        <input type="file" id="cs-image-upload" accept="image/*" style="display: none;" onchange="handleCSImage(event)">
+        
+        <div id="cs-status" style="display: none; background: #f0e6ff; color: var(--purple); padding: 10px; border-radius: 6px; text-align: center; margin-bottom: 1rem; font-weight: 500;"></div>
+        
+        <div id="cs-leads-container"></div>
+        <button class="tool-outline-btn" style="width: 100%; margin-bottom: 1rem;" onclick="addEmptyCSLead()">+ Add Row Manually</button>
+        <button class="tool-btn-main tool-btn-green" id="cs-bulk-download" style="display: none;" onclick="downloadAllCSVCF()">Download All Contacts</button>
+      </div>
+
+      <div id="cs-single-panel" style="display: none;">
+        <label class="tool-label">Member Name</label>
+        <input type="text" id="cs-s-name" class="tool-input" oninput="updateCSSinglePreview()">
+        <label class="tool-label">Age</label>
+        <input type="text" id="cs-s-age" class="tool-input" oninput="updateCSSinglePreview()">
+        <label class="tool-label">City</label>
+        <input type="text" id="cs-s-city" class="tool-input" oninput="updateCSSinglePreview()">
+        <label class="tool-label">Qualification</label>
+        <input type="text" id="cs-s-qual" class="tool-input" oninput="updateCSSinglePreview()">
+        <label class="tool-label">WhatsApp Number</label>
+        <input type="tel" id="cs-s-phone" class="tool-input" oninput="updateCSSinglePreview()">
+        
+        <div id="cs-single-preview" style="background: #f7f3fb; padding: 10px; border-radius: 6px; font-size: 0.9rem; color: var(--purple); margin-bottom: 1rem;">Preview: </div>
+        <button class="tool-btn-main" onclick="downloadSingleCSVCF()">Download Contact</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="sig-modal">
   <div class="modal-box">
-    <h3>Knowledge Test Schedule Image</h3>
-    <div style="padding: 4px; border-radius: 12px; background: linear-gradient(45deg, #b8860b, #ffd700, #8a2be2, #da70d6, #b8860b); background-size: 300% 300%; animation: shineBorder 4s linear infinite; max-height: 55vh; overflow: hidden; display: flex; justify-content: center; width: 100%;">
-      <img id="schedule-image" src="https://raw.githubusercontent.com/haleemanoorcollection-glitch/images/main/Screenshot_20261203_184804_Gallery.jpg" alt="Knowledge Test Schedule" style="display: block; max-width: 100%; max-height: 55vh; border-radius: 8px; object-fit: contain;">
+    <h3>Create Signature</h3>
+    
+    <div id="sig-input-step" style="width: 100%;">
+      <div style="display: flex; gap: 1rem; margin-bottom: 1rem; width: 100%;">
+        <button class="tool-btn-main" id="btn-sig-draw" onclick="switchSigTab('draw')" style="padding: 0.5rem;">Draw</button>
+        <button class="tool-outline-btn" id="btn-sig-type" onclick="switchSigTab('type')" style="padding: 0.5rem;">Type</button>
+      </div>
+      
+      <div id="sig-draw-area">
+        <canvas id="sig-pad" style="width: 100%; height: 150px; border: 1px solid #ccc; border-radius: 6px; background: #fafbfc; touch-action: none;"></canvas>
+        <button class="tool-outline-btn" style="margin-top: 0.5rem; width: 100%; padding: 0.4rem;" onclick="clearSigPad()">Clear</button>
+      </div>
+      
+      <div id="sig-type-area" style="display: none;">
+        <input type="text" id="sig-type-input" class="tool-input" placeholder="Type your name" oninput="updateSigPreview()">
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <div class="sig-font-option" style="font-family: 'Great Vibes'; font-size: 2rem; padding: 0.5rem; border: 2px solid #ddd; border-radius: 6px; cursor: pointer; text-align: center;" onclick="selectSigFont(this, 'Great Vibes')">Signature</div>
+          <div class="sig-font-option" style="font-family: 'Alex Brush'; font-size: 2rem; padding: 0.5rem; border: 2px solid #ddd; border-radius: 6px; cursor: pointer; text-align: center;" onclick="selectSigFont(this, 'Alex Brush')">Signature</div>
+          <div class="sig-font-option" style="font-family: 'Sacramento'; font-size: 2rem; padding: 0.5rem; border: 2px solid #ddd; border-radius: 6px; cursor: pointer; text-align: center;" onclick="selectSigFont(this, 'Sacramento')">Signature</div>
+        </div>
+      </div>
+      
+      <button class="tool-btn-main" style="margin-top: 1rem;" onclick="goToSigConfirm()">Done</button>
     </div>
-    <div class="modal-actions" style="margin-top: 1.5rem;">
-      <button class="btn-modal btn-back-modal" id="close-img-modal-btn">Back</button>
-      <button class="btn-modal btn-copy-modal" id="download-img-btn">Download</button>
+
+    <div id="sig-confirm-step" style="display: none; width: 100%; text-align: center;">
+      <p style="color: var(--muted); margin-bottom: 1rem;">Review your signature</p>
+      <div style="border: 1px solid #ddd; border-radius: 6px; padding: 1rem; margin-bottom: 1rem; background: #fff;">
+        <img id="sig-preview-img" style="max-width: 100%; max-height: 100px;">
+      </div>
+      <div style="display: flex; gap: 1rem;">
+        <button class="tool-outline-btn" style="flex: 1;" onclick="backToSigInput()">Again</button>
+        <button class="tool-btn-main" style="flex: 1; background: #0f766e; border-color: #0f766e;" onclick="confirmSig()">Confirm</button>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- 2K Billing Complete Guide Modal -->
-<div class="modal-overlay" id="2k-billing-modal-overlay">
-  <div class="modal-box">
-    <h3>Complete 2K Billing Guide</h3>
-    <div class="text-box" style="height: 200px;">
-      <p>Congratulation Call ke baad apni upline se payment QR code lein or member ko QR code send krein.</p>
-      <p>Usse batyein ke QR scan krke payment krein or full payment screenshot lazmi send krein. </p>
-      <p><strong>Note:</strong> Ager shop se payment karwyein to upline ko ussi wakt msg krein takke upline pooch sakke ke payment received ho gai ya nahi.</p>
-    </div>
-    <div class="modal-actions">
-      <button class="btn-modal btn-back-modal close-modal">Back</button>
-      <button class="btn-modal btn-copy-modal" id="copy-2k-billing-btn">Copy</button>
-    </div>
-  </div>
-</div>
-
-<!-- Complete U.F Guide Modal -->
-<div class="modal-overlay" id="uf-guide-modal-overlay">
-  <div class="modal-box">
-    <h3>Complete Undertaking Form Guide</h3>
-    <div class="text-box" style="height: 200px;">
-      <p>Give this form to your members and he/she must fill all the blanks (name,upline name,team head name [ E.g. Madiha Ghazal] ,Signature & Date)</p>
-      <p>First print this paper and fill and capture image and send to upline.<br>Or<br>Write all test on paper and then fill it , capture and send to upline<br>Or<br>Fill Online and send to upline</p>
-    </div>
-    <div class="modal-actions">
-      <button class="btn-modal btn-back-modal close-modal">Back</button>
-      <button class="btn-modal btn-copy-modal" id="copy-uf-guide-btn">Copy</button>
-    </div>
-  </div>
-</div>
-
-<!-- Roman Urdu U.F Guide Modal -->
-<div class="modal-overlay" id="uf-urdu-modal-overlay">
-  <div class="modal-box">
-    <h3>Roman Urdu U.F Guide</h3>
-    <div class="text-box" style="height: 200px; text-align: right; direction: rtl;">
-      <p>Ye form apne members ko dein aur usay saari khaali jaghein (blanks) pur karni hongi (Naam, Upline ka naam, Team Head ka naam [Maslan: Madiha Ghazal], Dastkhat aur Tareekh).</p>
-      <p>Pehle is page ka print nikal kar isay pur karein, phir iski tasveer (photo) khainch kar apne upline ko bhej dein.<br>Ya<br>Saara text kisi kaaghaz (paper) par likhein, phir isay pur karein, tasveer khainchein aur upline ko bhej dein.<br>Ya<br>Online pur (fill) karein aur upline ko bhej dein.</p>
-    </div>
-    <div class="modal-actions">
-      <button class="btn-modal btn-back-modal close-modal">Back</button>
-      <button class="btn-modal btn-copy-modal" id="copy-uf-urdu-btn">Copy</button>
-    </div>
-  </div>
-</div>
-
-<!-- Urdu Modal (Save Numbers) -->
 <div class="modal-overlay" id="urdu-modal-save-numbers">
   <div class="modal-box">
     <h3>Roman Urdu Translation</h3>
@@ -1531,7 +1238,6 @@
   </div>
 </div>
 
-<!-- Urdu Modal (Initial Call) -->
 <div class="modal-overlay" id="urdu-modal-initial-call">
   <div class="modal-box">
     <h3>Urdu Translation of Initial Call</h3>
@@ -1543,7 +1249,6 @@
   </div>
 </div>
 
-<!-- Urdu Modals (Followups & Congrats & Notes) -->
 <div class="modal-overlay" id="urdu-modal-followup-1">
   <div class="modal-box">
     <h3>Urdu Translation of Followup 1</h3>
@@ -1599,55 +1304,63 @@
   </div>
 </div>
 
-<!-- =========================================
-     JAVASCRIPT SECTION
-     ========================================= -->
+<div class="modal-overlay" id="2k-billing-modal-overlay">
+  <div class="modal-box">
+    <h3>Complete 2K Billing Guide</h3>
+    <div class="text-box" style="height: 200px;">
+      <p>Congratulation Call ke baad apni upline se payment QR code lein or member ko QR code send krein.</p>
+      <p>Usse batyein ke QR scan krke payment krein or full payment screenshot lazmi send krein. </p>
+      <p><strong>Note:</strong> Ager shop se payment karwyein to upline ko ussi wakt msg krein takke upline pooch sakke ke payment received ho gai ya nahi.</p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-modal btn-back-modal close-modal">Back</button>
+      <button class="btn-modal btn-copy-modal" id="copy-2k-billing-btn">Copy</button>
+    </div>
+  </div>
+</div>
 
-<!-- INCLUDE MESSAGES.JS FROM GITHUB -->
-<script src="https://cdn.jsdelivr.net/gh/haleemanoorcollection-glitch/images@main/messages.js"></script>
-
+<div class="modal-overlay" id="img-modal-overlay">
+  <div class="modal-box">
+    <h3>Knowledge Test Schedule Image</h3>
+    <div style="padding: 4px; border-radius: 12px; max-height: 55vh; overflow: hidden; display: flex; justify-content: center; width: 100%;">
+      <img id="schedule-image" src="https://raw.githubusercontent.com/haleemanoorcollection-glitch/images/main/Screenshot_20261203_184804_Gallery.jpg" alt="Knowledge Test Schedule" style="display: block; max-width: 100%; max-height: 55vh; border-radius: 8px; object-fit: contain;">
+    </div>
+    <div class="modal-actions" style="margin-top: 1.5rem;">
+      <button class="btn-modal btn-back-modal" id="close-img-modal-btn">Back</button>
+      <button class="btn-modal btn-copy-modal" id="download-img-btn">Download</button>
+    </div>
+  </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/gh/haleemanoorcollection-glitch/images@main/new_message.js"></script>
 <script>
-// 1. BACKGROUND ANIMATION (80 IMAGES)
+// ============ 1. BACKGROUND ANIMATION & UI ============
 const frameImage = document.getElementById('frame-image');
 const progress = document.getElementById('progress');
-
 const totalFrames = 80;
 const images = [];
 let targetProgress = 0;
 let currentProgress = 0;
-
 const baseURL = "https://cdn.jsdelivr.net/gh/formywork222008-lab/MyPortfolio@main/";
 
 function getImageURL(index) {
   const frameNum = String(index).padStart(3, '0');
   return `${baseURL}ezgif-frame-${frameNum}.png`;
 }
-
 for (let i = 1; i <= totalFrames; i++) {
   const img = new Image();
   img.src = getImageURL(i);
   images.push(img);
 }
-
 frameImage.src = getImageURL(1);
 
 window.addEventListener('scroll', () => {
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
   let scrollProgress = Math.min(window.scrollY / maxScroll, 1);
-  
-  // Limit the scroll progress so animation ends BEFORE footer
-  // We calculate it based on the body height
-  const limitPoint = document.documentElement.scrollHeight * 0.65; 
-  if (window.scrollY > limitPoint) {
-      scrollProgress = 1;
-  } else {
-      scrollProgress = window.scrollY / limitPoint;
-  }
-
+  const limitPoint = document.documentElement.scrollHeight * 0.65;
+  if (window.scrollY > limitPoint) { scrollProgress = 1; }
+  else { scrollProgress = window.scrollY / limitPoint; }
   progress.style.width = (scrollProgress * 100) + '%';
   targetProgress = scrollProgress;
-
-  // Hide hero text and details on scroll
   const heroText = document.getElementById('hero-text');
   const sideDetails = document.getElementById('side-details');
   if (window.scrollY > 100) {
@@ -1667,149 +1380,119 @@ function animate() {
   if (frameIndex < 1) frameIndex = 1;
   if (frameIndex > totalFrames) frameIndex = totalFrames;
   const newSrc = getImageURL(frameIndex);
-  if (frameImage.src !== newSrc) {
-    frameImage.src = newSrc;
-  }
+  if (frameImage.src !== newSrc) frameImage.src = newSrc;
 }
 animate();
 
 window.addEventListener('load', () => {
-  setTimeout(() => {
-    document.getElementById('loader').classList.add('hidden');
-  }, 1000); 
+  setTimeout(() => { document.getElementById('loader').classList.add('hidden'); }, 1000);
 });
 
-// 2. DROPDOWN LOGIC
+// Dropdowns
 const dropdownBtns = document.querySelectorAll('.dropdown-toggle-btn');
 dropdownBtns.forEach(btn => {
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     const menu = btn.nextElementSibling;
-    document.querySelectorAll('.dropdown-menu').forEach(m => {
-      if (m !== menu) m.classList.remove('show');
-    });
+    document.querySelectorAll('.dropdown-menu').forEach(m => { if (m !== menu) m.classList.remove('show'); });
     menu.classList.toggle('show');
   });
 });
-
 document.addEventListener('click', () => {
   document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('show'));
 });
 
-// 3. PAGE NAVIGATION
-const openProcedureBtn = document.getElementById('open-procedure-btn');
-const closeProcedureBtn = document.getElementById('close-procedure-btn');
-const procedurePage = document.getElementById('page-procedure');
+// Navigation
 const stepButtons = document.querySelectorAll('.btn-step');
 const goHomeBtns = document.querySelectorAll('.go-home-btn');
 const backToProcedureBtns = document.querySelectorAll('.back-to-procedure');
 
-if (openProcedureBtn) {
-  openProcedureBtn.addEventListener('click', () => procedurePage.classList.add('active'));
-}
-if (closeProcedureBtn) {
-  closeProcedureBtn.addEventListener('click', () => procedurePage.classList.remove('active'));
-}
+document.getElementById('open-procedure-btn')?.addEventListener('click', () => document.getElementById('page-procedure').classList.add('active'));
+document.getElementById('close-procedure-btn')?.addEventListener('click', () => document.getElementById('page-procedure').classList.remove('active'));
+document.getElementById('open-business-card-btn')?.addEventListener('click', () => document.getElementById('page-business-card').classList.add('active'));
+document.getElementById('open-contact-saver-btn')?.addEventListener('click', () => document.getElementById('page-contact-saver').classList.add('active'));
 
 stepButtons.forEach(btn => {
   btn.addEventListener('click', () => {
     const targetId = btn.getAttribute('data-target');
-    if (targetId) {
-      const targetPage = document.getElementById(targetId);
-      if (targetPage) targetPage.classList.add('active');
-    }
+    if (targetId) document.getElementById(targetId)?.classList.add('active');
   });
 });
-
 goHomeBtns.forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.internal-page').forEach(p => p.classList.remove('active'));
   });
 });
-
 backToProcedureBtns.forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.internal-page').forEach(p => p.classList.remove('active'));
-    procedurePage.classList.add('active');
+    document.getElementById('page-procedure').classList.add('active');
   });
 });
 
-// 4. MODALS LOGIC
-const closeModalBtns = document.querySelectorAll('.close-modal');
-function showModal(modalId) {
-  const modal = document.getElementById(modalId);
-  if (modal) modal.classList.add('show');
-}
-function hideModal(modal) {
-  if (modal) modal.classList.remove('show');
-}
-closeModalBtns.forEach(btn => {
-  btn.addEventListener('click', () => hideModal(btn.closest('.modal-overlay')));
-});
-
-document.getElementById('open-img-modal-btn')?.addEventListener('click', () => showModal('img-modal-overlay'));
-document.getElementById('close-img-modal-btn')?.addEventListener('click', () => hideModal(document.getElementById('img-modal-overlay')));
-document.getElementById('open-2k-billing-modal')?.addEventListener('click', () => showModal('2k-billing-modal-overlay'));
-document.getElementById('close-2k-billing-modal')?.addEventListener('click', () => hideModal(document.getElementById('2k-billing-modal-overlay')));
-document.getElementById('open-uf-guide-modal')?.addEventListener('click', () => showModal('uf-guide-modal-overlay'));
-document.getElementById('close-uf-guide-modal')?.addEventListener('click', () => hideModal(document.getElementById('uf-guide-modal-overlay')));
-document.getElementById('open-uf-urdu-modal')?.addEventListener('click', () => showModal('uf-urdu-modal-overlay'));
-document.getElementById('open-urdu-modal-save-numbers')?.addEventListener('click', () => showModal('urdu-modal-save-numbers'));
-
-// 5. INTEGRATE MESSAGES.JS (URDU MODALS)
+// ============ 2. LOAD MESSAGES FROM GITHUB ============
 function formatText(text) {
   if (!text) return '';
   return text.replace(/\n/g, '<br>');
 }
-
-function loadUrduMessage(modalBtnId, modalId, messageKey) {
-  const btn = document.getElementById(modalBtnId);
-  const modalTextContainer = document.getElementById(modalId);
-  if (btn && modalTextContainer) {
+function loadMessageToBox(boxId, key) {
+  const box = document.getElementById(boxId);
+  if (box && typeof MY_MESSAGES !== 'undefined' && MY_MESSAGES[key]) {
+    box.innerHTML = formatText(MY_MESSAGES[key]);
+  }
+}
+function setupUrduModal(btnId, modalId, textId, key) {
+  const btn = document.getElementById(btnId);
+  if (btn) {
     btn.addEventListener('click', () => {
-      if (typeof MY_MESSAGES !== 'undefined' && MY_MESSAGES[messageKey]) {
-        modalTextContainer.innerHTML = formatText(MY_MESSAGES[messageKey]);
+      const target = document.getElementById(textId);
+      if (typeof MY_MESSAGES !== 'undefined' && MY_MESSAGES[key]) {
+        target.innerHTML = formatText(MY_MESSAGES[key]);
       } else {
-        modalTextContainer.innerHTML = '<p>Message loading failed.</p>';
+        target.innerHTML = '<p>Message not loaded.</p>';
       }
-      showModal(modalId.replace('urdu-text-', 'urdu-modal-')); 
+      document.getElementById(modalId).classList.add('show');
     });
   }
 }
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    loadMessageToBox('initial-call-text-box', 'initial_call');
+    loadMessageToBox('followup-1-text-box', 'day_1_followup');
+    loadMessageToBox('followup-2-text-box', 'day_2_followup');
+    loadMessageToBox('followup-3-text-box', 'day_3_followup');
+    loadMessageToBox('k-test-notes-text-box', 'k_test_notes');
+    loadMessageToBox('congrats-call-text-box', 'congratulation_call');
+  }, 500);
+});
 
-loadUrduMessage('open-urdu-modal-initial-call', 'urdu-text-initial-call', 'initial_call');
-loadUrduMessage('open-urdu-modal-followup-1', 'urdu-text-followup-1', 'day_1_followup');
-loadUrduMessage('open-urdu-modal-followup-2', 'urdu-text-followup-2', 'day_2_followup');
-loadUrduMessage('open-urdu-modal-followup-3', 'urdu-text-followup-3', 'day_3_followup');
-loadUrduMessage('open-urdu-modal-congrats-call', 'urdu-text-congrats-call', 'congratulation_call');
-loadUrduMessage('open-urdu-modal-k-test-notes', 'urdu-text-k-test-notes', 'k_test_notes');
+setupUrduModal('open-urdu-modal-initial-call', 'urdu-modal-initial-call', 'urdu-text-initial-call', 'initial_call');
+setupUrduModal('open-urdu-modal-followup-1', 'urdu-modal-followup-1', 'urdu-text-followup-1', 'day_1_followup');
+setupUrduModal('open-urdu-modal-followup-2', 'urdu-modal-followup-2', 'urdu-text-followup-2', 'day_2_followup');
+setupUrduModal('open-urdu-modal-followup-3', 'urdu-modal-followup-3', 'urdu-text-followup-3', 'day_3_followup');
+setupUrduModal('open-urdu-modal-congrats-call', 'urdu-modal-congrats-call', 'urdu-text-congrats-call', 'congratulation_call');
+setupUrduModal('open-urdu-modal-k-test-notes', 'urdu-modal-k-test-notes', 'urdu-text-k-test-notes', 'k_test_notes');
 
-// 6. COPY FUNCTIONALITY
+const closeModalBtns = document.querySelectorAll('.close-modal');
+closeModalBtns.forEach(btn => btn.addEventListener('click', () => btn.closest('.modal-overlay').classList.remove('show')));
+document.getElementById('open-urdu-modal-save-numbers')?.addEventListener('click', () => document.getElementById('urdu-modal-save-numbers').classList.add('show'));
+document.getElementById('open-2k-billing-modal')?.addEventListener('click', () => document.getElementById('2k-billing-modal-overlay').classList.add('show'));
+document.getElementById('open-img-modal-btn')?.addEventListener('click', () => document.getElementById('img-modal-overlay').classList.add('show'));
+document.getElementById('close-img-modal-btn')?.addEventListener('click', () => document.getElementById('img-modal-overlay').classList.remove('show'));
+
 function copyTextToClipboard(text) {
   if (!text) return;
   const textarea = document.createElement('textarea');
-  textarea.value = text;
-  textarea.style.position = 'fixed';
-  document.body.appendChild(textarea);
-  try {
-    textarea.select();
-    textarea.setSelectionRange(0, 99999);
-    document.execCommand('copy');
-    alert('Copied successfully!');
-  } catch (err) {
-    alert('Failed to copy.');
-  } finally {
-    document.body.removeChild(textarea);
-  }
+  textarea.value = text; textarea.style.position = 'fixed';
+  document.body.appendChild(textarea); textarea.select();
+  try { document.execCommand('copy'); alert('Copied successfully!'); } catch (err) { alert('Failed to copy.'); }
+  document.body.removeChild(textarea);
 }
-
 function setupCopyBtn(btnId, getContentFn) {
   document.getElementById(btnId)?.addEventListener('click', () => {
-    const content = getContentFn();
-    if (content) copyTextToClipboard(content.trim());
+    const content = getContentFn(); if (content) copyTextToClipboard(content.trim());
   });
 }
-
 setupCopyBtn('copy-btn-initial-msg', () => document.getElementById('initial-msg-box').innerText);
 setupCopyBtn('copy-btn-initial-call', () => document.getElementById('initial-call-text-box').innerText);
 setupCopyBtn('copy-btn-followup-1', () => document.getElementById('followup-1-text-box').innerText);
@@ -1819,7 +1502,7 @@ setupCopyBtn('copy-btn-k-test-notes', () => document.getElementById('k-test-note
 setupCopyBtn('copy-btn-congrats-call', () => document.getElementById('congrats-call-text-box').innerText);
 setupCopyBtn('copy-btn-save-numbers', () => document.querySelector('#page-save-numbers .step-list').innerText);
 setupCopyBtn('copy-btn-k-test-guide', () => document.querySelector('#page-k-test-guide .step-list').innerText);
-setupCopyBtn('copy-btn-ready-congrats', () => document.getElementById('generated-msg-box').innerText);
+
 setupCopyBtn('copy-urdu-btn-initial-call', () => document.getElementById('urdu-text-initial-call').innerText);
 setupCopyBtn('copy-urdu-btn-followup-1', () => document.getElementById('urdu-text-followup-1').innerText);
 setupCopyBtn('copy-urdu-btn-followup-2', () => document.getElementById('urdu-text-followup-2').innerText);
@@ -1827,11 +1510,8 @@ setupCopyBtn('copy-urdu-btn-followup-3', () => document.getElementById('urdu-tex
 setupCopyBtn('copy-urdu-btn-congrats-call', () => document.getElementById('urdu-text-congrats-call').innerText);
 setupCopyBtn('copy-urdu-btn-k-test-notes', () => document.getElementById('urdu-text-k-test-notes').innerText);
 setupCopyBtn('copy-urdu-btn-save-numbers', () => document.querySelector('#urdu-modal-save-numbers .text-box').innerText);
-setupCopyBtn('copy-uf-guide-btn', () => document.querySelector('#uf-guide-modal-overlay .text-box').innerText);
-setupCopyBtn('copy-uf-urdu-btn', () => document.querySelector('#uf-urdu-modal-overlay .text-box').innerText);
 setupCopyBtn('copy-2k-billing-btn', () => document.querySelector('#2k-billing-modal-overlay .text-box').innerText);
 
-// 7. IMAGE DOWNLOAD
 const downloadBtns = document.querySelectorAll('.btn-download, #download-img-btn');
 downloadBtns.forEach(btn => {
   btn.addEventListener('click', async (e) => {
@@ -1839,48 +1519,30 @@ downloadBtns.forEach(btn => {
     let imgUrl = btn.getAttribute('data-img');
     let fileName = btn.getAttribute('data-name') || 'image.jpg';
     if (btn.id === 'download-img-btn') {
-        imgUrl = document.getElementById('schedule-image').src;
-        fileName = 'Knowledge_Test_Schedule.jpg';
+      imgUrl = document.getElementById('schedule-image').src;
+      fileName = 'Knowledge_Test_Schedule.jpg';
     }
     if (!imgUrl) return;
     try {
-      const originalText = btn.innerText;
-      btn.innerText = 'Downloading...';
+      const originalText = btn.innerText; btn.innerText = 'Downloading...';
       const response = await fetch(imgUrl);
       const blob = await response.blob();
       const blobUrl = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.style.display = 'none';
-      a.href = blobUrl;
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(blobUrl);
-      document.body.removeChild(a);
+      const a = document.createElement('a'); a.style.display = 'none'; a.href = blobUrl; a.download = fileName;
+      document.body.appendChild(a); a.click(); window.URL.revokeObjectURL(blobUrl); document.body.removeChild(a);
       btn.innerText = originalText;
     } catch (error) {
-      alert('Auto-download failed. Opening image in new tab.');
-      window.open(imgUrl, '_blank');
-      const originalText = btn.innerText;
-      btn.innerText = 'Download it';
+      alert('Auto-download failed. Opening image in new tab.'); window.open(imgUrl, '_blank');
     }
   });
 });
 
-// 8. K. TEST SCHEDULE DATE CHECKER
 document.getElementById('check-date-btn')?.addEventListener('click', () => {
   const dateInput = document.getElementById('date-input').value;
   const resultArea = document.getElementById('result-area');
-  
-  if (!dateInput || dateInput < 1 || dateInput > 31) {
-    alert('Please enter a valid date (1-31).');
-    return;
-  }
-  
+  if (!dateInput || dateInput < 1 || dateInput > 31) { alert('Please enter a valid date (1-31).'); return; }
   const date = parseInt(dateInput);
-  let hostName = "";
-  let hostContact = "";
-
+  let hostName = "", hostContact = "";
   if ([1, 9, 17, 25].includes(date)) { hostName = "SOMLEEN HUSSAIN"; hostContact = "03374285849"; }
   else if ([2, 10, 18, 26].includes(date)) { hostName = "SOBIA"; hostContact = "03018508602"; }
   else if ([3, 11, 19, 27].includes(date)) { hostName = "MARYAM"; hostContact = "03209114968"; }
@@ -1889,29 +1551,70 @@ document.getElementById('check-date-btn')?.addEventListener('click', () => {
   else if ([6, 14, 22, 30].includes(date)) { hostName = "MUQDDAS NAYAB"; hostContact = "03287080585"; }
   else if ([7, 15, 23, 31].includes(date)) { hostName = "MADIHA GHAZAL"; hostContact = "03195758539"; }
   else if ([8, 16, 24].includes(date)) { hostName = "ALIZA KANWAL"; hostContact = "03011636426"; }
-  else { 
-    resultArea.style.display = 'block';
-    resultArea.innerHTML = `No test scheduled on this date.`; 
-    return; 
-  }
-
+  else { resultArea.style.display = 'block'; resultArea.innerHTML = `No test scheduled on this date.`; return; }
   resultArea.style.display = 'block';
   resultArea.innerHTML = `Test Host for <strong>${date}</strong> is: <br><br><span style="font-size: 1.2rem; color: #111; font-weight: bold;">${hostName}</span><br>Contact: <strong>${hostContact}</strong><br>Timing: 6:00 PM`;
 });
 
-// 9. READY CONGRATS MSG GENERATOR
-document.getElementById('generate-msg-btn')?.addEventListener('click', () => {
-  const name = document.getElementById('input-member-name').value.trim();
-  const grade = document.getElementById('input-member-grade').value.trim().toUpperCase();
-  const msgBox = document.getElementById('generated-msg-box');
-  const copyBtn = document.getElementById('copy-btn-ready-congrats');
+// ============ 3. INCOME CALCULATOR (K-TEST NOTES) ============
+const calcLevels = [
+  { name: "Preferred Customer (PC)", income: "Personal Discount + Training", type: "Foundation & Learning Stage" },
+  { name: "Assistant Supervisor", income: "PKR 45,000 – 80,000", type: "Active Team Building & Retail Bonus" },
+  { name: "Supervisor Level", income: "PKR 150,000+", type: "Passive Income Starts at This Level" },
+  { name: "Assistant Manager", income: "PKR 220,000 – 300,000", type: "Strong Passive Income + Growth" },
+  { name: "Manager Level", income: "PKR 300,000 – 700,000+", type: "Full Financial Freedom & All Incentives" }
+];
+const calcCars = [
+  { usd: "$400", pkr: "~PKR 111,000", total: "PKR 40 Lakh+" },
+  { usd: "$600", pkr: "~PKR 166,000", total: "PKR 60 Lakh+" },
+  { usd: "$800", pkr: "~PKR 222,000", total: "PKR 80 Lakh+" }
+];
+function updateLevelCalc() {
+  const idx = parseInt(document.getElementById('levelSlider').value);
+  const d = calcLevels[idx];
+  document.getElementById('calc-level-name').innerText = d.name;
+  document.getElementById('calc-income').innerText = d.income;
+  document.getElementById('calc-type').innerText = d.type;
+}
+function selectCarCalc(idx, btn) {
+  document.querySelectorAll('.calc-car-tab').forEach(b => {
+    b.style.background = '#fff'; b.style.color = 'var(--purple)';
+  });
+  btn.style.background = 'var(--purple)'; btn.style.color = '#fff';
+  const c = calcCars[idx];
+  document.getElementById('calc-car-usd').innerText = c.usd;
+  document.getElementById('calc-car-pkr').innerText = c.pkr;
+  document.getElementById('calc-car-total').innerText = c.total;
+}
+updateLevelCalc();
 
-  if (!name || !grade) {
-    alert('Plz enter member name and grade');
-    return;
+// ============ 4. READY CONGRATS MSG ============
+const certCanvas = document.getElementById('cert-canvas');
+const certCtx = certCanvas.getContext('2d');
+const certTemplate = new Image();
+certTemplate.crossOrigin = "anonymous";
+certTemplate.src = "https://raw.githubusercontent.com/haleemanoorcollection-glitch/images/main/IMG-20261028-WA0034(3).jpg";
+
+certTemplate.onload = function() {
+  certCanvas.width = certTemplate.width;
+  certCanvas.height = certTemplate.height;
+  updateCertificate();
+};
+
+function updateCertificate() {
+  const name = document.getElementById('cert-member-name').value.trim() || "(Member Name)";
+  const grade = document.getElementById('cert-member-grade').value.trim() || "(Grade)";
+  const font = document.getElementById('cert-font-select').value;
+  if (certTemplate.complete) {
+    certCtx.clearRect(0, 0, certCanvas.width, certCanvas.height);
+    certCtx.drawImage(certTemplate, 0, 0);
+    certCtx.font = `bold 55px "${font}", serif`;
+    certCtx.fillStyle = "#FFFFFF";
+    certCtx.textAlign = "center";
+    certCtx.textBaseline = "alphabetic";
+    certCtx.fillText(name, certCanvas.width / 2, certCanvas.height * 0.468);
   }
-
-  const generatedText = `بسم اللہ الرحمٰن الرحیم
+  const msg = `بسم اللہ الرحمٰن الرحیم
 السلام وعلیکم!
 
  *CONGRATULATIONS*
@@ -1930,13 +1633,571 @@ You are registered for the next company level.
 ♦️ *Team ASSAABIQUUN* ♦️
 "Congratulations! 🎉🎉👏👏  
 Take a screenshot and send it to your upline to reserve your seat on time."`;
+  document.getElementById('cert-msg-box').value = msg;
+}
+function downloadCertificate() {
+  const name = document.getElementById('cert-member-name').value.trim();
+  if (!name) { alert("Please enter member name first."); return; }
+  const link = document.createElement('a');
+  link.download = `${name.replace(/\s+/g, '_')}_Certificate.png`;
+  link.href = certCanvas.toDataURL('image/png');
+  link.click();
+}
+function copyCertMessage() {
+  const msg = document.getElementById('cert-msg-box');
+  msg.select(); msg.setSelectionRange(0, 99999);
+  document.execCommand('copy');
+  alert("Message copied!");
+}
+async function shareCertWhatsApp() {
+  const name = document.getElementById('cert-member-name').value.trim();
+  if (!name) { alert("Please enter member name first."); return; }
+  const msg = document.getElementById('cert-msg-box').value;
+  try {
+    const blob = await new Promise(resolve => certCanvas.toBlob(resolve, 'image/png'));
+    const file = new File([blob], `${name}_Certificate.png`, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], text: msg });
+      return;
+    }
+  } catch (err) { console.log(err); }
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+}
 
-  msgBox.innerText = generatedText;
-  msgBox.style.display = 'block';
-  copyBtn.style.display = 'inline-flex';
-  msgBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-});
+// ============ 5. UNDERTAKING FORM (with drag + resize) ============
+const ufCanvas = document.getElementById('uf-canvas');
+const ufCtx = ufCanvas.getContext('2d');
+const ufTemplate = new Image();
+ufTemplate.crossOrigin = "anonymous";
+ufTemplate.src = "https://raw.githubusercontent.com/haleemanoorcollection-glitch/images/main/Screenshot_20261204_024029_Gallery.jpg";
+
+let ufSigImg = null;
+let ufItems = {
+  name:      { label: 'Member Name', text: '', x: 0.45, y: 0.300, size: 22, type: 'text' },
+  upline:    { label: 'Upline Name', text: '', x: 0.45, y: 0.365, size: 22, type: 'text' },
+  head:      { label: 'Team Head',   text: 'Mam Madiha Ghazal', x: 0.45, y: 0.430, size: 22, type: 'text' },
+  signature: { label: 'Signature',   img: null, x: 0.56, y: 0.855, size: 88, type: 'image' },
+  date:      { label: 'Date',        text: '', x: 0.45, y: 0.903, size: 22, type: 'text' }
+};
+let ufSelectedKey = null;
+let ufIsDragging = false;
+let ufDragOffsetX = 0, ufDragOffsetY = 0;
+
+function setUFLiveDate() {
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, '0');
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const yyyy = now.getFullYear();
+  const val = `${dd}-${mm}-${yyyy}`;
+  document.getElementById('uf-date').value = val;
+  ufItems.date.text = val;
+}
+setUFLiveDate();
+
+ufTemplate.onload = function() {
+  ufCanvas.width = ufTemplate.width;
+  ufCanvas.height = ufTemplate.height;
+  updateUFPreview();
+};
+
+function updateUFPreview() {
+  if (!ufTemplate.complete) return;
+  ufCtx.clearRect(0, 0, ufCanvas.width, ufCanvas.height);
+  ufCtx.drawImage(ufTemplate, 0, 0);
+  const scale = ufCanvas.width / 800;
+
+  // Sync form values
+  ufItems.name.text = document.getElementById('uf-member-name').value;
+  ufItems.upline.text = document.getElementById('uf-upline-name').value;
+  ufItems.head.text = document.getElementById('uf-team-head').value;
+  ufItems.date.text = document.getElementById('uf-date').value;
+
+  for (const key in ufItems) {
+    const it = ufItems[key];
+    const cx = ufCanvas.width * it.x;
+    const cy = ufCanvas.height * it.y;
+    if (it.type === 'text' && it.text.trim()) {
+      const fs = Math.round(it.size * scale);
+      ufCtx.font = `600 ${fs}px Inter, sans-serif`;
+      ufCtx.fillStyle = "#111827";
+      ufCtx.textAlign = "left";
+      ufCtx.fillText(it.text, cx, cy);
+    } else if (it.type === 'image' && it.img) {
+      const h = it.size * scale;
+      const w = h * (it.img.width / it.img.height);
+      ufCtx.drawImage(it.img, cx - w/2, cy - h/2, w, h);
+    }
+  }
+  // Draw selection box
+  if (ufSelectedKey) {
+    const b = getUFBounds(ufSelectedKey);
+    if (b) {
+      ufCtx.save();
+      ufCtx.strokeStyle = "#5c1975";
+      ufCtx.lineWidth = 2 * scale;
+      ufCtx.setLineDash([6 * scale, 4 * scale]);
+      ufCtx.strokeRect(b.x - 6*scale, b.y - 4*scale, b.w + 12*scale, b.h + 8*scale);
+      ufCtx.restore();
+    }
+  }
+}
+
+function getUFBounds(key) {
+  const it = ufItems[key];
+  if ((it.type === 'text' && !it.text.trim()) || (it.type === 'image' && !it.img)) return null;
+  const scale = ufCanvas.width / 800;
+  const cx = ufCanvas.width * it.x;
+  const cy = ufCanvas.height * it.y;
+  if (it.type === 'text') {
+    const fs = Math.round(it.size * scale);
+    ufCtx.font = `600 ${fs}px Inter, sans-serif`;
+    const w = Math.max(ufCtx.measureText(it.text || ' ').width, 60 * scale);
+    const h = fs * 1.3;
+    return { x: cx, y: cy - h * 0.85, w: w, h: h };
+  } else {
+    const h = it.size * scale;
+    const ratio = (it.img && it.img.height) ? (it.img.width / it.img.height) : 2.2;
+    const w = h * ratio;
+    return { x: cx - w/2, y: cy - h/2, w: w, h: h };
+  }
+}
+
+function getUFPos(e) {
+  const rect = ufCanvas.getBoundingClientRect();
+  const cx = e.touches ? e.touches[0].clientX : e.clientX;
+  const cy = e.touches ? e.touches[0].clientY : e.clientY;
+  return {
+    x: (cx - rect.left) * (ufCanvas.width / rect.width),
+    y: (cy - rect.top) * (ufCanvas.height / rect.height)
+  };
+}
+
+function ufPointerDown(e) {
+  const pt = getUFPos(e);
+  let hit = null;
+  const keys = Object.keys(ufItems).reverse();
+  for (const key of keys) {
+    const b = getUFBounds(key);
+    if (!b) continue;
+    if (pt.x >= b.x - 15 && pt.x <= b.x + b.w + 15 && pt.y >= b.y - 15 && pt.y <= b.y + b.h + 15) {
+      hit = key; break;
+    }
+  }
+  ufSelectedKey = hit;
+  if (hit) {
+    ufIsDragging = true;
+    ufDragOffsetX = pt.x - (ufCanvas.width * ufItems[hit].x);
+    ufDragOffsetY = pt.y - (ufCanvas.height * ufItems[hit].y);
+    document.getElementById('uf-selected-label').textContent = 'Selected: ' + ufItems[hit].label;
+    if (e.cancelable) e.preventDefault();
+  } else {
+    document.getElementById('uf-selected-label').textContent = 'Tap any text on form to adjust';
+  }
+  updateUFPreview();
+}
+
+function ufPointerMove(e) {
+  if (!ufIsDragging || !ufSelectedKey) return;
+  if (e.cancelable) e.preventDefault();
+  const pt = getUFPos(e);
+  ufItems[ufSelectedKey].x = Math.max(0.05, Math.min(0.95, (pt.x - ufDragOffsetX) / ufCanvas.width));
+  ufItems[ufSelectedKey].y = Math.max(0.05, Math.min(0.95, (pt.y - ufDragOffsetY) / ufCanvas.height));
+  updateUFPreview();
+}
+
+function ufPointerUp() { ufIsDragging = false; }
+
+ufCanvas.addEventListener('mousedown', ufPointerDown);
+window.addEventListener('mousemove', ufPointerMove);
+window.addEventListener('mouseup', ufPointerUp);
+ufCanvas.addEventListener('touchstart', ufPointerDown, { passive: false });
+window.addEventListener('touchmove', ufPointerMove, { passive: false });
+window.addEventListener('touchend', ufPointerUp);
+
+function changeUFSize(delta) {
+  if (!ufSelectedKey) { alert('Tap any text on the form first'); return; }
+  const it = ufItems[ufSelectedKey];
+  const step = it.type === 'image' ? delta * 4 : delta;
+  it.size = Math.max(12, Math.min(180, it.size + step));
+  updateUFPreview();
+}
+
+function downloadUFForm() {
+  const name = document.getElementById('uf-member-name').value.trim();
+  if (!name) { alert("Please enter member name."); return; }
+  const savedKey = ufSelectedKey;
+  ufSelectedKey = null;
+  updateUFPreview();
+  const link = document.createElement('a');
+  link.download = `${name.replace(/\s+/g, '_')}_Undertaking.png`;
+  link.href = ufCanvas.toDataURL('image/png');
+  link.click();
+  ufSelectedKey = savedKey;
+  updateUFPreview();
+}
+
+async function shareUFWhatsApp() {
+  const name = document.getElementById('uf-member-name').value.trim();
+  if (!name) { alert("Please enter member name."); return; }
+  const msg = `*UNDERTAKING FORM*\n\nMember: ${name}\nUpline: ${document.getElementById('uf-upline-name').value}\nHead: ${document.getElementById('uf-team-head').value}\nDate: ${document.getElementById('uf-date').value}`;
+  const savedKey = ufSelectedKey;
+  ufSelectedKey = null;
+  updateUFPreview();
+  try {
+    const blob = await new Promise(resolve => ufCanvas.toBlob(resolve, 'image/png'));
+    const file = new File([blob], 'Form.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      ufSelectedKey = savedKey;
+      updateUFPreview();
+      await navigator.share({ files: [file], text: msg });
+      return;
+    }
+  } catch (err) { }
+  ufSelectedKey = savedKey;
+  updateUFPreview();
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ============ 6. SIGNATURE MODAL ============
+const sigPad = document.getElementById('sig-pad');
+const sigCtx = sigPad.getContext('2d');
+let sigDrawing = false, hasDrawnSig = false, selectedSigFont = 'Great Vibes', activeSigTab = 'draw';
+
+function openSigModal() {
+  document.getElementById('sig-modal').classList.add('show');
+  document.getElementById('sig-input-step').style.display = 'block';
+  document.getElementById('sig-confirm-step').style.display = 'none';
+  setTimeout(() => {
+    const rect = sigPad.getBoundingClientRect();
+    sigPad.width = rect.width; sigPad.height = rect.height;
+    sigCtx.lineWidth = 2.5; sigCtx.lineCap = 'round'; sigCtx.strokeStyle = '#111827';
+  }, 50);
+}
+function switchSigTab(tab) {
+  activeSigTab = tab;
+  document.getElementById('sig-draw-area').style.display = tab === 'draw' ? 'block' : 'none';
+  document.getElementById('sig-type-area').style.display = tab === 'type' ? 'block' : 'none';
+  document.getElementById('btn-sig-draw').style.background = tab === 'draw' ? 'var(--purple)' : 'transparent';
+  document.getElementById('btn-sig-draw').style.color = tab === 'draw' ? '#fff' : 'var(--purple)';
+  document.getElementById('btn-sig-type').style.background = tab === 'type' ? 'var(--purple)' : 'transparent';
+  document.getElementById('btn-sig-type').style.color = tab === 'type' ? '#fff' : 'var(--purple)';
+}
+function clearSigPad() { sigCtx.clearRect(0, 0, sigPad.width, sigPad.height); hasDrawnSig = false; }
+function getSigPos(e) {
+  const rect = sigPad.getBoundingClientRect();
+  return {
+    x: (e.touches ? e.touches[0].clientX : e.clientX) - rect.left,
+    y: (e.touches ? e.touches[0].clientY : e.clientY) - rect.top
+  };
+}
+sigPad.addEventListener('mousedown', e => { sigDrawing = true; hasDrawnSig = true; const p = getSigPos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); });
+sigPad.addEventListener('mousemove', e => { if(!sigDrawing) return; const p = getSigPos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); });
+window.addEventListener('mouseup', () => sigDrawing = false);
+sigPad.addEventListener('touchstart', e => { e.preventDefault(); sigDrawing = true; hasDrawnSig = true; const p = getSigPos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); }, {passive: false});
+sigPad.addEventListener('touchmove', e => { e.preventDefault(); if(!sigDrawing) return; const p = getSigPos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); }, {passive: false});
+sigPad.addEventListener('touchend', () => sigDrawing = false);
+
+function updateSigPreview() {
+  const val = document.getElementById('sig-type-input').value || 'Signature';
+  document.querySelectorAll('.sig-font-option').forEach(el => el.textContent = val);
+}
+function selectSigFont(el, font) {
+  selectedSigFont = font;
+  document.querySelectorAll('.sig-font-option').forEach(e => e.style.borderColor = '#ddd');
+  el.style.borderColor = 'var(--purple)';
+}
+function goToSigConfirm() {
+  let dataUrl = '';
+  if (activeSigTab === 'draw') {
+    if (!hasDrawnSig) { alert('Please draw first.'); return; }
+    dataUrl = sigPad.toDataURL('image/png');
+  } else {
+    const txt = document.getElementById('sig-type-input').value;
+    if (!txt) { alert('Please type your name.'); return; }
+    const off = document.createElement('canvas');
+    off.width = 500; off.height = 150;
+    const ctx = off.getContext('2d');
+    ctx.font = `68px "${selectedSigFont}", cursive`;
+    ctx.fillStyle = '#111827'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(txt, 250, 75);
+    dataUrl = off.toDataURL('image/png');
+  }
+  document.getElementById('sig-preview-img').src = dataUrl;
+  document.getElementById('sig-input-step').style.display = 'none';
+  document.getElementById('sig-confirm-step').style.display = 'block';
+}
+function backToSigInput() {
+  document.getElementById('sig-input-step').style.display = 'block';
+  document.getElementById('sig-confirm-step').style.display = 'none';
+}
+function confirmSig() {
+  ufSigImg = new Image();
+  ufSigImg.onload = () => { ufItems.signature.img = ufSigImg; updateUFPreview(); };
+  ufSigImg.src = document.getElementById('sig-preview-img').src;
+  document.getElementById('uf-sig-trigger').style.borderColor = '#0f766e';
+  document.getElementById('uf-sig-trigger').style.background = '#f0fdfa';
+  document.getElementById('uf-sig-text').style.color = '#0f766e';
+  document.getElementById('uf-sig-text').textContent = 'Signature Verified';
+  document.getElementById('uf-sig-sub').textContent = 'Tap to change';
+  document.getElementById('uf-sig-badge').style.background = '#0f766e';
+  document.getElementById('uf-sig-badge').style.color = '#fff';
+  document.getElementById('uf-sig-badge').textContent = 'Confirmed';
+  document.getElementById('sig-modal').classList.remove('show');
+}
+
+// ============ 7. BUSINESS CARD (no avatars, only upload) ============
+let bcSelectedImg = new Image();
+let bcPhotoUploaded = false;
+let bcWaUrl = "";
+
+function handleBCPhoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    bcSelectedImg = new Image();
+    bcSelectedImg.onload = () => { bcPhotoUploaded = true; };
+    bcSelectedImg.src = evt.target.result;
+    document.getElementById('bc-photo-status').textContent = 'Photo selected: ' + file.name;
+    document.getElementById('bc-photo-status').style.color = 'var(--purple)';
+  };
+  reader.readAsDataURL(file);
+}
+
+function generateBCCards() {
+  const name = document.getElementById('bc-name').value.trim();
+  const level = document.getElementById('bc-level').value.trim();
+  const city = document.getElementById('bc-city').value.trim();
+  const phone = document.getElementById('bc-phone').value.trim();
+  if (!bcPhotoUploaded) { alert('Please upload a photo first.'); return; }
+  if (!name || !level || !city || !phone) { alert('Please fill all fields.'); return; }
+  
+  let cleanPhone = phone.replace(/[^0-9]/g, '');
+  if (cleanPhone.startsWith('03')) cleanPhone = '92' + cleanPhone.substring(1);
+  bcWaUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent("Assalamualaikum! Details chahiyein.")}`;
+
+  let hidden = document.getElementById('hidden-qr');
+  if (!hidden) { hidden = document.createElement('div'); hidden.id = 'hidden-qr'; hidden.style.display = 'none'; document.body.appendChild(hidden); }
+  hidden.innerHTML = "";
+  new QRCode(hidden, { text: bcWaUrl, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.H });
+
+  setTimeout(() => {
+    const qrCanvas = hidden.querySelector('canvas');
+    drawBCCard('bc-canvas-black', 'black', name, level, city, phone, qrCanvas);
+    drawBCCard('bc-canvas-white', 'white', name, level, city, phone, qrCanvas);
+    document.getElementById('bc-output').style.display = 'block';
+    document.getElementById('bc-output').scrollIntoView({ behavior: 'smooth' });
+  }, 150);
+}
+
+function drawBCCard(canvasId, theme, name, level, city, phone, qrCanvas) {
+  const c = document.getElementById(canvasId);
+  c.width = 1000; c.height = 580;
+  const ctx = c.getContext('2d');
+  const isBlack = theme === 'black';
+  const grad = ctx.createLinearGradient(0, 0, 1000, 580);
+  if (isBlack) { grad.addColorStop(0, '#0f0f13'); grad.addColorStop(1, '#1b1624'); }
+  else { grad.addColorStop(0, '#ffffff'); grad.addColorStop(1, '#faf8f2'); }
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, 1000, 580);
+  ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 8; ctx.strokeRect(18, 18, 964, 544);
+  ctx.strokeStyle = isBlack ? 'rgba(243,229,171,0.5)' : 'rgba(180,140,30,0.5)'; ctx.lineWidth = 2; ctx.strokeRect(30, 30, 940, 520);
+  ctx.fillStyle = isBlack ? '#d4af37' : '#8a6814';
+  ctx.font = 'bold 20px "Cinzel", serif'; ctx.textAlign = 'left';
+  ctx.fillText('ASSABIQUUN TEAM  |  FOREVER LIVING PRODUCTS', 65, 76);
+  ctx.fillStyle = isBlack ? '#a89bb5' : '#5e5866';
+  ctx.font = '600 15px "Inter", sans-serif';
+  ctx.fillText('Mam Madiha Ghazal Group', 65, 102);
+  const cx = 165, cy = 285, r = 92;
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r + 6, 0, Math.PI*2); ctx.fillStyle = '#d4af37'; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.clip();
+  if (bcSelectedImg.complete && bcSelectedImg.width > 0) {
+    const scale = Math.max((r*2)/bcSelectedImg.width, (r*2)/bcSelectedImg.height);
+    ctx.drawImage(bcSelectedImg, cx - (bcSelectedImg.width*scale)/2, cy - (bcSelectedImg.height*scale)/2, bcSelectedImg.width*scale, bcSelectedImg.height*scale);
+  }
+  ctx.restore();
+  ctx.fillStyle = isBlack ? '#ffffff' : '#1a1224';
+  ctx.font = 'bold 38px "Cinzel", serif';
+  ctx.fillText(name.toUpperCase(), 295, 215, 420);
+  ctx.fillStyle = isBlack ? '#f3e5ab' : '#3b0d54';
+  ctx.font = 'bold 21px "Inter", sans-serif';
+  ctx.fillText(level, 295, 255, 420);
+  ctx.fillStyle = '#d4af37'; ctx.fillRect(295, 274, 80, 4);
+  ctx.fillStyle = isBlack ? '#dcd6e5' : '#3c3645';
+  ctx.font = '600 20px "Inter", sans-serif';
+  ctx.fillText('City:  ' + city, 295, 322, 420);
+  ctx.fillText('WhatsApp:  ' + phone, 295, 360, 420);
+  if (qrCanvas) {
+    ctx.fillStyle = '#fff'; ctx.fillRect(730, 165, 215, 215);
+    ctx.drawImage(qrCanvas, 740, 175, 195, 195);
+    ctx.fillStyle = isBlack ? '#f3e5ab' : '#3b0d54';
+    ctx.font = 'bold 14px "Inter", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('SCAN TO CONNECT', 837, 405);
+  }
+  ctx.fillStyle = isBlack ? 'rgba(212,175,55,0.14)' : 'rgba(59,13,84,0.06)';
+  ctx.fillRect(45, 485, 910, 48);
+  ctx.fillStyle = isBlack ? '#f3e5ab' : '#240636';
+  ctx.font = '600 16px "Inter", sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('Empowering Youth Through Digital Entrepreneurship  •  Pakistan', 500, 515);
+}
+function downloadBCCard(canvasId, theme) {
+  const name = document.getElementById('bc-name').value.trim().replace(/\s+/g, '_') || 'Member';
+  const link = document.createElement('a');
+  link.download = `${name}_${theme}_Card.png`;
+  link.href = document.getElementById(canvasId).toDataURL('image/png');
+  link.click();
+}
+
+// ============ 8. SMART CONTACT SAVER ============
+let csLeads = [];
+const csCities = ["karachi","lahore","islamabad","rawalpindi","faisalabad","multan","peshawar","quetta","sialkot","gujranwala","gujrat","bahawalpur","sargodha","sukkur","larkana","hyderabad","abbottabad","mardan","swat","mingora","sahiwal","okara","kasur","sheikhupura","jhang","rahim yar khan","dera ghazi khan","dg khan","dera ismail khan","di khan","mirpur","muzaffarabad","gilgit","skardu","bahawalnagar","vehari","khanewal","pakpattan","jhelum","chakwal","attock","mianwali","bhakkar","khushab","chiniot","toba tek singh","hafizabad","mandi bahauddin","narowal","kohat","bannu","nowshera","charsadda","swabi","mansehra","haripur","nawabshah","benazirabad","mirpurkhas","jacobabad","shikarpur","khairpur","thatta","badin","turbat","khuzdar","gwadar","chaman"];
+const csQuals = ["mphil","m.phil","phd","mbbs","bds","pharm-d","pharm d","acca","ca","msc","m.sc","mcs","mba","bba","bs","b.s","bsc","b.sc","bcom","b.com","ba","b.a","ma","m.a","ms","m.s","ics","icom","i.com","fsc","f.sc","fa","f.a","inter","intermediate","matric","matriculation","diploma","dae","middle","primary"];
+const csNoise = ["female","male","yes","no","years","year","yrs","yr","age","city","name","qualification","student","housewife","house wife","married","unmarried","single","job","teacher","online","work","working","form","date","number","phone","whatsapp","contact"];
+
+function setCSDate() {
+  const d = new Date();
+  document.getElementById('cs-date').value = `${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${d.getFullYear()}`;
+}
+setCSDate();
+
+function switchCSTab(tab) {
+  document.getElementById('cs-scan-panel').style.display = tab === 'scan' ? 'block' : 'none';
+  document.getElementById('cs-single-panel').style.display = tab === 'single' ? 'block' : 'none';
+  document.getElementById('btn-cs-scan').style.background = tab === 'scan' ? 'var(--purple)' : 'transparent';
+  document.getElementById('btn-cs-scan').style.color = tab === 'scan' ? '#fff' : 'var(--purple)';
+  document.getElementById('btn-cs-single').style.background = tab === 'single' ? 'var(--purple)' : 'transparent';
+  document.getElementById('btn-cs-single').style.color = tab === 'single' ? '#fff' : 'var(--purple)';
+}
+
+function parseCSLine(line) {
+  const phoneMatch = line.match(/(\+92|0)?3\d{2}[-\s]?\d{7}/);
+  if (!phoneMatch) return null;
+  let phone = phoneMatch[0].replace(/[-\s]/g, '');
+  let rest = line.replace(phoneMatch[0], ' ');
+  let foundCity = csCities.find(c => new RegExp("\\b" + c + "\\b", "i").test(rest)) || "";
+  if (foundCity) rest = rest.replace(new RegExp("\\b" + foundCity + "\\b", "gi"), ' ');
+  let foundQual = csQuals.find(q => new RegExp("\\b" + q.replace('.', '\\.') + "\\b", "i").test(rest)) || "";
+  if (foundQual) rest = rest.replace(new RegExp("\\b" + foundQual.replace('.', '\\.') + "\\b", "gi"), ' ');
+  let foundAge = "";
+  const ageMatch = rest.match(/\b(1[5-9]|[2-6][0-9])\s*(years?|yrs?)?\b/i);
+  if (ageMatch) { foundAge = ageMatch[1]; rest = rest.replace(ageMatch[0], ' '); }
+  csNoise.forEach(n => rest = rest.replace(new RegExp("\\b" + n + "\\b", "gi"), ' '));
+  let cleanName = rest.replace(/[^a-zA-Z\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (cleanName) cleanName = cleanName.replace(/\b\w/g, l => l.toUpperCase());
+  return { name: cleanName, age: foundAge, city: foundCity, qual: foundQual.toUpperCase(), phone };
+}
+
+function handleCSImage(input) {
+  if (!input.files || !input.files[0]) return;
+  const status = document.getElementById('cs-status');
+  status.style.display = 'block';
+  status.innerText = 'Scanning image... Please wait.';
+  if (typeof Tesseract === 'undefined') { status.innerText = 'Scanner failed to load.'; return; }
+  Tesseract.recognize(input.files[0], 'eng').then(res => {
+    const lines = res.data.text.split('\n');
+    csLeads = [];
+    lines.forEach(l => { const p = parseCSLine(l); if(p) csLeads.push(p); });
+    status.innerText = csLeads.length > 0 ? `Extracted ${csLeads.length} contacts.` : 'No valid numbers found.';
+    renderCSLeads();
+  }).catch(() => status.innerText = 'Error reading image.');
+}
+
+function renderCSLeads() {
+  const box = document.getElementById('cs-leads-container');
+  const dlBtn = document.getElementById('cs-bulk-download');
+  box.innerHTML = '';
+  if (csLeads.length === 0) { dlBtn.style.display = 'none'; return; }
+  dlBtn.style.display = 'block';
+  dlBtn.innerText = `Download All ${csLeads.length} Contacts`;
+  csLeads.forEach((item, i) => {
+    const formatted = buildCSFormattedName(item.name, item.age, item.city, item.qual);
+    const card = document.createElement('div');
+    card.className = 'tool-card'; card.style.padding = '1rem'; card.style.marginBottom = '0.5rem';
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+        <span style="font-weight:bold; color:var(--purple);">Lead #${i+1}</span>
+        <button class="tool-outline-btn" style="padding:0.2rem 0.5rem; font-size:0.8rem; border-color:#e63946; color:#e63946;" onclick="removeCSLead(${i})">Remove</button>
+      </div>
+      <div class="tool-row">
+        <input type="text" class="tool-input" style="margin-bottom:0.5rem;" placeholder="Name" value="${item.name}" oninput="editCSLead(${i}, 'name', this.value)">
+        <input type="text" class="tool-input" style="margin-bottom:0.5rem;" placeholder="Age" value="${item.age}" oninput="editCSLead(${i}, 'age', this.value)">
+      </div>
+      <div class="tool-row">
+        <input type="text" class="tool-input" style="margin-bottom:0.5rem;" placeholder="City" value="${item.city}" oninput="editCSLead(${i}, 'city', this.value)">
+        <input type="text" class="tool-input" style="margin-bottom:0.5rem;" placeholder="Qual" value="${item.qual}" oninput="editCSLead(${i}, 'qual', this.value)">
+      </div>
+      <input type="tel" class="tool-input" style="margin-bottom:0.5rem;" placeholder="Phone" value="${item.phone}" oninput="editCSLead(${i}, 'phone', this.value)">
+      <div style="font-size:0.8rem; color:var(--muted); background:#f8f9fa; padding:5px; border-radius:4px;" id="cs-prev-${i}">${formatted}</div>
+    `;
+    box.appendChild(card);
+  });
+}
+
+function buildCSFormattedName(n, a, c, q) {
+  const date = document.getElementById('cs-date').value;
+  return [n, a, c, q, date].filter(x => x && x.trim()).join(' / ');
+}
+
+function editCSLead(i, k, v) {
+  if (k === 'age') v = v.replace(/[^0-9]/g, '');
+  csLeads[i][k] = v;
+  document.getElementById(`cs-prev-${i}`).innerText = buildCSFormattedName(csLeads[i].name, csLeads[i].age, csLeads[i].city, csLeads[i].qual);
+}
+
+function removeCSLead(i) { csLeads.splice(i, 1); renderCSLeads(); }
+
+function addEmptyCSLead() {
+  csLeads.push({ name: '', age: '', city: '', qual: '', phone: '' });
+  renderCSLeads();
+}
+
+function updateCSSinglePreview() {
+  const n = document.getElementById('cs-s-name').value;
+  const a = document.getElementById('cs-s-age').value;
+  const c = document.getElementById('cs-s-city').value;
+  const q = document.getElementById('cs-s-qual').value;
+  document.getElementById('cs-single-preview').innerText = 'Preview: ' + buildCSFormattedName(n, a, c, q);
+}
+
+function buildVCard(item) {
+  const date = document.getElementById('cs-date').value;
+  const fn = [item.name, item.age, item.city, item.qual, date].filter(x => x && x.trim()).join(' / ');
+  let p = (item.phone || '').replace(/[^0-9]/g, '');
+  if (p.startsWith('0')) p = '92' + p.substring(1);
+  else if (!p.startsWith('92') && p.length === 10) p = '92' + p;
+  return ['BEGIN:VCARD','VERSION:3.0',`FN:${fn}`,`N:;${fn};;;`,`TEL;TYPE=CELL:+${p}`,'END:VCARD'].join('\r\n');
+}
+
+function saveVCF(content, filename) {
+  const blob = new Blob([content], { type: 'text/vcard;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(url);
+}
+
+function downloadSingleCSVCF() {
+  const name = document.getElementById('cs-s-name').value.trim();
+  const phone = document.getElementById('cs-s-phone').value.trim();
+  if (!name || !phone) { alert('Name aur phone zaroori hai.'); return; }
+  saveVCF(buildVCard({
+    name, phone,
+    age: document.getElementById('cs-s-age').value,
+    city: document.getElementById('cs-s-city').value,
+    qual: document.getElementById('cs-s-qual').value
+  }), `${name.replace(/\s+/g, '_')}_Contact.vcf`);
+  alert('Downloaded.');
+}
+
+function downloadAllCSVCF() {
+  if (csLeads.length === 0) { alert('Koi contact nahi.'); return; }
+  const valid = csLeads.filter(c => c.phone);
+  if (valid.length === 0) { alert('Valid number nahi mila.'); return; }
+  saveVCF(valid.map(buildVCard).join('\r\n'), `Assabiquun_${valid.length}_Leads.vcf`);
+  alert(`${valid.length} contacts exported.`);
+}
+
+switchCSTab('scan');
 </script>
-
 </body>
 </html>
